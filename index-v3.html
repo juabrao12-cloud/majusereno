@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maju Sereno | Mentora, Líder e Estrategista de Mídia</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <style>
+    :root {
+      --black: #000000;
+      --matte: #080808;
+      --graphite: #141414;
+      --graphite-hover: #1D1D1D;
+      --gray-mid: #4B4B4B;
+      --gray-muted: #9E9E9E;
+      --gray-light: #D4D4D4;
+      --border-dark: rgba(255, 255, 255, 0.14);
+      --border-dark-strong: rgba(255, 255, 255, 0.28);
+      --border-light: #DCDCDC;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      color: var(--white);
+      background-color: var(--black);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* TEXTURA SUTIL DE PEDRA / RUÍDO EDITORIAL EM TODA A PÁGINA */
+    .stone-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 150;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* BARRA DE PROGRESSO DE LEITURA */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, #4B4B4B, #FFFFFF);
+      z-index: 200;
+      transition: width 0.08s linear;
+    }
+
+    /* HEADER ESCURO TRANSLÚCIDO */
+    header {
+      border-bottom: 1px solid var(--border-dark);
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 78px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--white);
+    }
+
+    .monogram {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .brand:hover .monogram {
+      background-color: var(--white);
+      color: var(--black);
+      transform: rotate(-3deg);
+    }
+
+    .brand-name {
+      font-weight: 300;
+      font-size: 16px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav.nav-links a.link {
+      position: relative;
+      color: var(--gray-light);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding-bottom: 4px;
+      transition: color 0.25s ease;
+    }
+
+    nav.nav-links a.link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--white);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    nav.nav-links a.link:hover {
+      color: var(--white);
+    }
+
+    nav.nav-links a.link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* BOTÕES */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid var(--white);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      will-change: transform;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+
+    .btn-white:hover {
+      background: transparent;
+      color: var(--white);
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-dark-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--white);
+      border-color: var(--border-dark-strong);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-dark-outline:hover {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+
+    .btn-sm {
+      padding: 10px 20px;
+      font-size: 11px;
+    }
+
+    /* ============================================================
+       HERO ESCURA COM FOTO EDITORIAL E ASSINATURA ABAIXO
+    ============================================================ */
+    .hero {
+      position: relative;
+      padding: 96px 0 118px;
+      background-color: var(--black);
+      border-bottom: 1px solid var(--border-dark);
+      overflow: hidden;
+    }
+
+    #mindCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 30%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(80px);
+      z-index: 0;
+    }
+
+    .orb-primary {
+      width: 680px;
+      height: 680px;
+      top: -160px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.13) 0%, rgba(75, 75, 75, 0.06) 48%, transparent 72%);
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb-secondary {
+      width: 520px;
+      height: 520px;
+      bottom: -180px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(160, 160, 160, 0.1) 0%, rgba(75, 75, 75, 0.04) 55%, transparent 75%);
+      animation: floatOrb 18s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-45px, 35px) scale(1.08); }
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 64px;
+      margin-bottom: 68px;
+    }
+
+    /* MOLDURA EDITORIAL DA FOTO + ASSINATURA EMBAIXO */
+    .hero-portrait-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 5;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.02);
+      box-shadow: 14px 14px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+    }
+
+    .portrait-frame:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: grayscale(100%) contrast(1.06);
+      transition: filter 0.45s ease;
+    }
+
+    .portrait-frame:hover img {
+      filter: grayscale(85%) contrast(1.08);
+    }
+
+    .portrait-signature-block {
+      width: 100%;
+      max-width: 340px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .portrait-signature-img {
+      max-height: 44px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 8px;
+      filter: invert(1) brightness(1.1);
+    }
+
+    .portrait-signature-tagline {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gray-muted);
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border: 1px solid var(--border-dark-strong);
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--white);
+      display: inline-block;
+      animation: pulseDot 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.75); }
+    }
+
+    h1 {
+      font-weight: 300;
+      font-size: clamp(32px, 4.3vw, 50px);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin-bottom: 24px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #B8B8B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--gray-light);
+      max-width: 620px;
+      margin-bottom: 38px;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* BIG NUMBERS / MÉTRICAS EM DESTAQUE */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border-dark);
+      padding-top: 36px;
+      gap: 28px;
+    }
+
+    .metric-item {
+      padding-left: 18px;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .metric-value {
+      display: block;
+      font-weight: 300;
+      font-size: clamp(24px, 2.8vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      white-space: nowrap;
+      margin-bottom: 8px;
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray-muted);
+      line-height: 1.55;
+    }
+
+    /* MANIFESTO STRIP — MARQUEE INFINITO */
+    .manifesto-strip {
+      background: var(--graphite);
+      color: var(--white);
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-dark);
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
+    }
+
+    .manifesto-strip:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      padding-right: 44px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       SEÇÕES COM FUNDOS MAIS ABERTOS, ARQUITETÔNICOS E DINÂMICOS
+    ============================================================ */
+    section {
+      position: relative;
+      padding: 120px 0;
+      border-bottom: 1px solid var(--border-light);
+      background: var(--white);
+      color: var(--black);
+      overflow: hidden;
+    }
+
+    section.light-architectural {
+      background-color: #FAFAFA;
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(0, 0, 0, 0.035) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(75, 75, 75, 0.04) 0%, transparent 50%),
+        radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+    }
+
+    section.dark-section {
+      background: radial-gradient(ellipse 90% 70% at 50% 0%, #191919 0%, #090909 75%);
+      color: var(--white);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .dark-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 80px 80px;
+      pointer-events: none;
+    }
+
+    .bg-watermark {
+      position: absolute;
+      right: -2%;
+      top: 48px;
+      font-size: clamp(90px, 15vw, 210px);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .light-architectural .bg-watermark,
+    section:not(.dark-section) .bg-watermark {
+      color: rgba(0, 0, 0, 0.03);
+    }
+
+    .dark-section .bg-watermark {
+      color: rgba(255, 255, 255, 0.028);
+    }
+
+    .section-header {
+      max-width: 780px;
+      margin-bottom: 64px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 16px;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .dark-section .section-tag {
+      color: var(--gray-muted);
+    }
+
+    h2 {
+      font-weight: 300;
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.22;
+      margin-bottom: 20px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--gray-mid);
+      line-height: 1.75;
+    }
+
+    .dark-section .section-desc {
+      color: var(--gray-light);
+    }
+
+    /* SPOTLIGHT EM CARDS ESCUROS */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.12),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* SOBRE / POSICIONAMENTO */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-copy p {
+      font-size: 15px;
+      color: var(--gray-mid);
+      line-height: 1.85;
+      margin-bottom: 22px;
+    }
+
+    .about-copy strong {
+      color: var(--black);
+      font-weight: 500;
+    }
+
+    .about-quote-card {
+      padding: 44px;
+      background: var(--black);
+      color: var(--white);
+      border: 1px solid var(--black);
+      box-shadow: 12px 12px 0 rgba(75, 75, 75, 0.25);
+    }
+
+    .about-quote-card span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray-muted);
+      margin-bottom: 20px;
+    }
+
+    .about-quote-card blockquote {
+      font-weight: 300;
+      font-size: 21px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+
+    .tags-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .skill-tag {
+      padding: 8px 14px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      background: var(--white);
+      color: var(--black);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .skill-tag:hover {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+      transform: translateY(-2px);
+    }
+
+    /* PILARES DE ATUAÇÃO (3 CARDS FLUTUANTES NO ESCURO) */
+    .pillars-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pillar-dark-card {
+      padding: 44px 36px;
+      border: 1px solid var(--border-dark);
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  background-color 0.35s ease;
+    }
+
+    .pillar-dark-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .pillar-num {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--gray-muted);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .pillar-dark-card h3 {
+      font-weight: 400;
+      font-size: 20px;
+      margin-bottom: 14px;
+      color: var(--white);
+    }
+
+    .pillar-dark-card p {
+      font-size: 14px;
+      color: var(--gray-light);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .card-link-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      padding-bottom: 4px;
+      align-self: flex-start;
+      transition: border-color 0.25s ease, gap 0.25s ease;
+    }
+
+    .pillar-dark-card:hover .card-link-arrow {
+      border-bottom-color: var(--white);
+      gap: 12px;
+    }
+
+    /* DESTAQUE MENTORIA MIND (BANNER ARQUITETÔNICO) */
+    .mind-feature-box {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 44px;
+      align-items: center;
+      padding: 56px;
+      background: linear-gradient(135deg, #000000 0%, #181818 100%);
+      color: var(--white);
+      border: 1px solid var(--black);
+      box-shadow: 14px 14px 0 rgba(75, 75, 75, 0.22);
+    }
+
+    .mind-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      margin-bottom: 20px;
+    }
+
+    .mind-feature-box h3 {
+      font-weight: 300;
+      font-size: clamp(26px, 3vw, 36px);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .mind-feature-box p {
+      font-size: 15px;
+      color: var(--gray-light);
+      line-height: 1.75;
+      margin-bottom: 32px;
+      max-width: 600px;
+    }
+
+    .mind-feature-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .mind-feature-visual img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      margin-bottom: 16px;
+    }
+
+    .mind-feature-visual span {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray-muted);
+    }
+
+    /* BASE & CREDENCIAIS (SÍNTESE EXECUTIVA — SEM PARECER CURRÍCULO/LINKEDIN) */
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .credential-card {
+      padding: 40px 34px;
+      background: var(--white);
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .credential-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--black);
+      box-shadow: 8px 8px 0 var(--black);
+    }
+
+    .credential-kicker {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 14px;
+    }
+
+    .credential-card h3 {
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--black);
+      margin-bottom: 14px;
+    }
+
+    .credential-card p {
+      font-size: 14px;
+      color: var(--gray-mid);
+      line-height: 1.75;
+    }
+
+    /* FINAL CTA — PALCO ESCURO IMERSIVO */
+    section.final-cta-section {
+      background: radial-gradient(circle at 50% 45%, #1D1D1D 0%, #000000 78%);
+      color: var(--white);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .cta-box {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cta-monogram-ring {
+      margin: 0 auto 28px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      padding-left: 0.2em;
+      box-shadow: 0 0 45px rgba(255, 255, 255, 0.08);
+    }
+
+    .cta-signature {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gray-muted);
+      margin-bottom: 14px;
+    }
+
+    .cta-box h2 {
+      margin-bottom: 18px;
+      color: var(--white);
+    }
+
+    .cta-box p.cta-desc {
+      font-size: 15px;
+      color: var(--gray-light);
+      margin-bottom: 36px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 64px 0 40px;
+      background: var(--white);
+      color: var(--black);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    footer .brand {
+      color: var(--black);
+    }
+
+    footer .monogram {
+      border-color: var(--black);
+    }
+
+    footer .brand:hover .monogram {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .footer-signature {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-top: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--black);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: border-color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      border-bottom-color: var(--black);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+
+    /* ANIMAÇÕES SEGURAS */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-animate {
+      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.14s; }
+    .delay-3 { animation-delay: 0.22s; }
+    .delay-4 { animation-delay: 0.30s; }
+    .delay-5 { animation-delay: 0.38s; }
+
+    html.js-ready .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--stagger-delay, 0s);
+    }
+
+    html.js-ready .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .hero-layout,
+      .about-grid,
+      .mind-feature-box {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .hero-portrait-stage {
+        order: -1;
+      }
+      .portrait-frame,
+      .portrait-signature-block {
+        max-width: 280px;
+      }
+      .hero-metrics,
+      .pillars-grid-3,
+      .credentials-grid {
+        grid-template-columns: 1fr;
+      }
+      .mind-feature-box {
+        padding: 36px 28px;
+      }
+      nav.nav-links a.link {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stone-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="/" class="brand">
+        <div class="monogram">MS</div>
+        <span class="brand-name">Maju Sereno</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#sobre" class="link">Sobre</a>
+        <a href="#atuacao" class="link">Atuação</a>
+        <a href="mentoria.html" class="link">Mentoria MIND</a>
+        <a href="#bagagem" class="link">Bagagem</a>
+        <a href="mentoria.html" class="btn btn-white btn-sm magnetic-btn">Conhecer Mentoria</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO ESCURA IMERSIVA COM FOTO E ASSINATURA EMBAIXO -->
+    <section class="hero" id="heroSection">
+      <canvas id="mindCanvas"></canvas>
+      <div class="hero-grid-bg"></div>
+      <div class="hero-ambient-orb orb-primary"></div>
+      <div class="hero-ambient-orb orb-secondary"></div>
+
+      <div class="container">
+        <div class="hero-layout">
+          <div>
+            <span class="eyebrow-pill hero-animate delay-1">
+              <span class="eyebrow-dot"></span>
+              Maju Sereno • Curiosity Drives Growth
+            </span>
+            <h1 class="hero-animate delay-2">Estratégia de mídia guiada por dados, pensamento crítico e clareza.</h1>
+            <p class="hero-sub hero-animate delay-3">
+              Coordenadora de Mídia com atuação regional na América Latina, mentora e educadora. Ajudo profissionais e lideranças de marketing a saírem do piloto automático das plataformas para tomar decisões sustentadas por evidências.
+            </p>
+            <div class="hero-actions hero-animate delay-4">
+              <a href="mentoria.html" class="btn btn-white magnetic-btn">Conhecer a Mentoria MIND</a>
+              <a href="https://wa.me/5511989053764?text=Oi%20Maju!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" class="btn btn-dark-outline magnetic-btn">Falar no WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="hero-portrait-stage hero-animate delay-3">
+            <div class="portrait-frame">
+              <img src="maju-foto.jpg" alt="Maju Sereno">
+            </div>
+            <div class="portrait-signature-block">
+              <img src="assinatura.png" alt="Assinatura Maju Sereno" class="portrait-signature-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <span style="display:none; font-size: 16px; font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase; color: #FFFFFF; margin-bottom: 6px;">Maju Sereno</span>
+              <span class="portrait-signature-tagline">Curiosity drives growth</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-metrics hero-animate delay-5">
+          <div class="metric-item">
+            <span class="metric-value">+USD 40M</span>
+            <span class="metric-label">Em investimentos de mídia paga gerenciados e otimizados</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">+300</span>
+            <span class="metric-label">Profissionais e estudantes treinados em mídia e performance</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-value">LATAM</span>
+            <span class="metric-label">Operações multiculturais em Brasil, Argentina, Chile, Peru e México</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO STRIP — MARQUEE -->
+    <div class="manifesto-strip">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Curiosity drives growth</span>
+          <span>•</span>
+          <span>Marketing Analytics &amp; Growth</span>
+          <span>•</span>
+          <span>Operações LATAM</span>
+          <span>•</span>
+          <span>Mentoria MIND</span>
+          <span>•</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Curiosity drives growth</span>
+          <span>•</span>
+          <span>Marketing Analytics &amp; Growth</span>
+          <span>•</span>
+          <span>Operações LATAM</span>
+          <span>•</span>
+          <span>Mentoria MIND</span>
+          <span>•</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOBRE / POSICIONAMENTO -->
+    <section id="sobre" class="light-architectural">
+      <span class="bg-watermark" aria-hidden="true">STRATEGY</span>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Posicionamento</span>
+          <h2>Rigor analítico nos bastidores. Clareza estratégica na mesa de decisão.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>
+              Ao longo da minha trajetória entre operações globais, agências de performance e treinamentos oficiais para ecossistemas como <strong>Google</strong> e <strong>Meta</strong>, vi um padrão se repetir: profissionais tecnicamente competentes sendo reduzidos a executores de recomendações automáticas.
+            </p>
+            <p>
+              Hoje, como <strong>Coordenadora de Mídia na dentsu international</strong> liderando operações para a América Latina, combino visão de negócio, análise de dados e desenvolvimento de pessoas para transformar métricas de plataforma em decisões reais de crescimento.
+            </p>
+            <p>
+              Acredito no protagonismo técnico baseado em mérito, na curiosidade intelectual como motor de evolução e na construção de espaços mais seguros e representativos para <strong>mulheres e pessoas LGBTQI+</strong> na liderança do mercado.
+            </p>
+
+            <div class="tags-cloud">
+              <span class="skill-tag">Media Strategy</span>
+              <span class="skill-tag">Marketing Analytics</span>
+              <span class="skill-tag">Operações LATAM</span>
+              <span class="skill-tag">Meta &amp; Google Ads</span>
+              <span class="skill-tag">Data Storytelling</span>
+              <span class="skill-tag">Liderança &amp; Mentoria</span>
+            </div>
+          </div>
+
+          <div class="about-quote-card reveal">
+            <span>Filosofia de Trabalho</span>
+            <blockquote>
+              “Algoritmos aceleram a execução, mas é o pensamento crítico que sustenta a estratégia e protege o negócio.”
+            </blockquote>
+            <p style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gray-muted);">
+              Maju Sereno • São Paulo, Brasil
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILARES DE ATUAÇÃO -->
+    <section id="atuacao" class="dark-section">
+      <span class="bg-watermark" aria-hidden="true">GROWTH</span>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Frentes de Atuação</span>
+          <h2>Como conecto estratégia, dados e educação</h2>
+          <p class="section-desc">
+            Uma atuação integrada entre gestão de mídia de alta complexidade, formação de talentos e mentoria individual.
+          </p>
+        </div>
+
+        <div class="pillars-grid-3" data-stagger>
+          <div class="pillar-dark-card spotlight-card reveal">
+            <div>
+              <span class="pillar-num">01 / LIDERANÇA DE MÍDIA</span>
+              <h3>Estratégia &amp; Operações LATAM</h3>
+              <p>Coordenação de contas regionais de grande porte, governança de budget, arquitetura de mensuração e alinhamento multicultural entre times e mercados.</p>
+            </div>
+            <a href="#bagagem" class="card-link-arrow">Ver bagagem →</a>
+          </div>
+
+          <div class="pillar-dark-card spotlight-card reveal">
+            <div>
+              <span class="pillar-num">02 / MENTORIA INDIVIDUAL</span>
+              <h3>Mentoria MIND</h3>
+              <p>Acompanhamento individual em 16 encontros para profissionais e líderes de mídia paga desenvolverem domínio técnico, análise crítica e segurança para defender teses.</p>
+            </div>
+            <a href="mentoria.html" class="card-link-arrow">Conhecer programa →</a>
+          </div>
+
+          <div class="pillar-dark-card spotlight-card reveal">
+            <div>
+              <span class="pillar-num">03 / EDUCAÇÃO &amp; PALESTRAS</span>
+              <h3>Treinamentos &amp; Capacitação</h3>
+              <p>Formação prática de times de marketing e mídia com foco em leitura crítica de plataformas, testes estruturados e tomada de decisão orientada a dados.</p>
+            </div>
+            <a href="https://wa.me/5511989053764?text=Oi%20Maju!%20Gostaria%20de%20conversar%20sobre%20treinamento%20ou%20palestra." target="_blank" rel="noopener" class="card-link-arrow">Solicitar conversa →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTAQUE MENTORIA MIND -->
+    <section class="light-architectural">
+      <div class="container">
+        <div class="mind-feature-box spotlight-card reveal">
+          <div>
+            <span class="mind-badge">Programa Individual • 16 Encontros</span>
+            <h3>Mentoria MIND — Media Intelligence &amp; Decision</h3>
+            <p>
+              Para analistas e lideranças de mídia paga que cansaram de aceitar recomendações automáticas sem questionar. Uma jornada prática para dominar a leitura profunda de dados, validar hipóteses e liderar reuniões com autoridade técnica.
+            </p>
+            <a href="mentoria.html" class="btn btn-white magnetic-btn">Explorar a Mentoria MIND</a>
+          </div>
+          <div class="mind-feature-visual">
+            <img src="use-it-brain.jpg" alt="Use It — Mentoria MIND">
+            <span>Curiosity drives growth</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGAGEM & REPERTÓRIO (SÍNTESE ESTRATÉGICA) -->
+    <section id="bagagem">
+      <span class="bg-watermark" aria-hidden="true">DEPTH</span>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Repertório</span>
+          <h2>De onde vem a minha leitura de negócio</h2>
+          <p class="section-desc">
+            A combinação entre pensamento lógico, vivência dentro dos grandes ecossistemas de mídia e especialização contínua em dados e growth.
+          </p>
+        </div>
+
+        <div class="credentials-grid" data-stagger>
+          <div class="credential-card reveal">
+            <span class="credential-kicker">01 • Experiência Prática</span>
+            <h3>Liderança Regional &amp; Ecossistemas Globais</h3>
+            <p>
+              Atuação na coordenação de operações multiculturais na América Latina (dentsu international) e passagem como Marketing Trainer oficial para os ecossistemas Google e Meta, unindo visão de bastidor de plataforma e execução de alta escala.
+            </p>
+          </div>
+
+          <div class="credential-card reveal">
+            <span class="credential-kicker">02 • Base Analítica</span>
+            <h3>Engenharia, Big Data &amp; Growth</h3>
+            <p>
+              Formação híbrida que parte de Automação e Manufatura Digital (Fatec) e evolui para pós-graduações e MBAs em Marketing Estratégico, Big Data &amp; Comunicação e Marketing Analytics &amp; Growth.
+            </p>
+          </div>
+
+          <div class="credential-card reveal">
+            <span class="credential-kicker">03 • Comunicação &amp; Alcance</span>
+            <h3>Atuação Trilíngue &amp; Educadora</h3>
+            <p>
+              Fluência em Português, Inglês e Espanhol para conduzir alinhamentos executivos internacionais, além de mais de 300 profissionais mentorados e treinados desde 2022.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta-section">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-monogram-ring">MS</div>
+          <p class="cta-signature">Curiosity drives growth</p>
+          <h2>Vamos elevar o nível estratégico da sua carreira ou operação?</h2>
+          <p class="cta-desc">Explore a Mentoria MIND ou entre em contato diretamente para conversar sobre mentoria individual, treinamentos e projetos.</p>
+          <div class="cta-buttons">
+            <a href="mentoria.html" class="btn btn-white magnetic-btn">Conhecer Mentoria MIND</a>
+            <a href="https://www.linkedin.com/in/amajuabrao/" target="_blank" rel="noopener" class="btn btn-dark-outline magnetic-btn">Conectar no LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a href="/" class="brand">
+            <div class="monogram">MS</div>
+            <span class="brand-name">Maju Sereno</span>
+          </a>
+          <p class="footer-signature">Curiosity drives growth</p>
+        </div>
+        <div class="footer-links">
+          <a href="mentoria.html">Mentoria MIND</a>
+          <a href="https://www.instagram.com/maju.sereno" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/amajuabrao/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://wa.me/5511989053764" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Maju Sereno. Todos os direitos reservados.</span>
+        <span>São Paulo • Brasil</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js-ready');
+
+      // 1. Barra de progresso de leitura
+      const progressBar = document.getElementById('scrollProgress');
+      if (progressBar) {
+        window.addEventListener('scroll', () => {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+          progressBar.style.width = `${pct}%`;
+        }, { passive: true });
+      }
+
+      // 2. Stagger automático em grids
+      document.querySelectorAll('[data-stagger]').forEach((grid) => {
+        grid.querySelectorAll('.reveal').forEach((item, idx) => {
+          item.style.setProperty('--stagger-delay', `${idx * 0.11}s`);
+        });
+      });
+
+      // 3. Scroll Reveal com fallback garantido
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 4. Spotlight no cursor para cards escuros
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // 5. Efeito magnético nos botões
+      document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = (e.clientX - rect.left - rect.width / 2) * 0.14;
+          const y = (e.clientY - rect.top - rect.height / 2) * 0.18;
+          btn.style.transform = `translate(${x}px, ${y}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+
+      // 6. Rede Neural / Constelação Minimalista na Hero
+      const canvas = document.getElementById('mindCanvas');
+      const hero = document.getElementById('heroSection');
+      if (canvas && hero) {
+        const ctx = canvas.getContext('2d');
+        let width, height, particles = [];
+        const mouse = { x: null, y: null };
+
+        function resizeCanvas() {
+          width = canvas.width = hero.offsetWidth;
+          height = canvas.height = hero.offsetHeight;
+          const count = Math.min(46, Math.floor((width * height) / 22000));
+          particles = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: Math.random() * 1.5 + 0.8
+          }));
+        }
+
+        hero.addEventListener('mousemove', (e) => {
+          const rect = hero.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+        });
+
+        hero.addEventListener('mouseleave', () => {
+          mouse.x = null;
+          mouse.y = null;
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function animateCanvas() {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+            ctx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const p2 = particles[j];
+              const dx = p.x - p2.x;
+              const dy = p.y - p2.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 135) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - dist / 135) * 0.14})`;
+                ctx.lineWidth = 0.7;
+                ctx.stroke();
+              }
+            }
+
+            if (mouse.x !== null && mouse.y !== null) {
+              const mdx = p.x - mouse.x;
+              const mdy = p.y - mouse.y;
+              const mdist = Math.hypot(mdx, mdy);
+              if (mdist < 170) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - mdist / 170) * 0.25})`;
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+          }
+
+          requestAnimationFrame(animateCanvas);
+        }
+
+        animateCanvas();
+      }
+    })();
+  </script>
+</body>
+</html>
