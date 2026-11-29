@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentoria MIND | Media Intelligence & Decision — Por Maju Sereno</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <style>
+    :root {
+      --black: #000000;
+      --matte: #0E0E0E;
+      --graphite: #181818;
+      --graphite-hover: #222222;
+      --gray-mid: #4B4B4B;
+      --gray-muted: #9E9E9E;
+      --gray-light: #D4D4D4;
+      --border-dark: rgba(255, 255, 255, 0.14);
+      --border-dark-strong: rgba(255, 255, 255, 0.28);
+      --border-light: #E2E2E2;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      color: var(--white);
+      background-color: var(--black);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* BARRA DE PROGRESSO DE LEITURA */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, #4B4B4B, #FFFFFF);
+      z-index: 200;
+      transition: width 0.08s linear;
+    }
+
+    /* HEADER ESCURO TRANSLÚCIDO */
+    header {
+      border-bottom: 1px solid var(--border-dark);
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 78px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--white);
+    }
+
+    .monogram {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .brand:hover .monogram {
+      background-color: var(--white);
+      color: var(--black);
+      transform: rotate(-3deg);
+    }
+
+    .brand-name {
+      font-weight: 300;
+      font-size: 16px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav.nav-links a.link {
+      position: relative;
+      color: var(--gray-light);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding-bottom: 4px;
+      transition: color 0.25s ease;
+    }
+
+    nav.nav-links a.link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--white);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    nav.nav-links a.link:hover {
+      color: var(--white);
+    }
+
+    nav.nav-links a.link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* BOTÕES */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid var(--white);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      will-change: transform;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+
+    .btn-white:hover {
+      background: transparent;
+      color: var(--white);
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-dark-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--white);
+      border-color: var(--border-dark-strong);
+    }
+
+    .btn-dark-outline:hover {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+
+    .btn-black {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    .btn-black:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    .btn-outline-light:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .btn-sm {
+      padding: 10px 20px;
+      font-size: 11px;
+    }
+
+    /* HERO ESCURA IMERSIVA */
+    .hero {
+      position: relative;
+      padding: 100px 0 116px;
+      background-color: var(--black);
+      border-bottom: 1px solid var(--border-dark);
+      overflow: hidden;
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.085) 0%, rgba(75, 75, 75, 0.04) 45%, transparent 70%);
+      pointer-events: none;
+      filter: blur(22px);
+    }
+
+    .hero-brain-top {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-brain-top img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-brain-top img:hover {
+      transform: scale(1.06);
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border: 1px solid var(--border-dark-strong);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--white);
+      display: inline-block;
+      animation: pulseDot 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.75); }
+    }
+
+    h1 {
+      font-weight: 300;
+      font-size: clamp(32px, 4.6vw, 54px);
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+      max-width: 860px;
+      margin-bottom: 26px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #B8B8B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--gray-light);
+      max-width: 680px;
+      margin-bottom: 40px;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 60px;
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border-dark);
+      padding-top: 32px;
+      gap: 24px;
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gray-muted);
+      margin-bottom: 6px;
+    }
+
+    .spec-item strong {
+      font-weight: 400;
+      font-size: 15px;
+      color: var(--white);
+    }
+
+    /* MANIFESTO STRIP — MARQUEE INFINITO */
+    .manifesto-strip {
+      background: var(--graphite);
+      color: var(--white);
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-dark);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .manifesto-strip:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+      padding-right: 44px;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* SEÇÕES ALTERNADAS (ESCURO / CLARO) */
+    section {
+      padding: 116px 0;
+      border-bottom: 1px solid var(--black);
+      background: var(--white);
+      color: var(--black);
+    }
+
+    section.dark-section {
+      background: var(--matte);
+      color: var(--white);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .section-header {
+      max-width: 780px;
+      margin-bottom: 64px;
+    }
+
+    .section-tag {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 16px;
+    }
+
+    .dark-section .section-tag {
+      color: var(--gray-muted);
+    }
+
+    h2 {
+      font-weight: 300;
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.22;
+      margin-bottom: 20px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--gray-mid);
+      line-height: 1.75;
+    }
+
+    .dark-section .section-desc {
+      color: var(--gray-light);
+    }
+
+    /* SPOTLIGHT EM CARDS ESCUROS */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.11),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* PAIN GRID (2x2) */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border-dark);
+      border-left: 1px solid var(--border-dark);
+    }
+
+    .pain-card {
+      padding: 44px;
+      border-right: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+      background: var(--graphite);
+      transition: background-color 0.3s ease;
+    }
+
+    .pain-card:hover {
+      background-color: var(--graphite-hover);
+    }
+
+    .pain-num {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--gray-muted);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .pain-card h3 {
+      font-weight: 400;
+      font-size: 19px;
+      margin-bottom: 14px;
+      color: var(--white);
+    }
+
+    .pain-card p {
+      font-size: 14px;
+      color: var(--gray-light);
+      line-height: 1.7;
+    }
+
+    /* TRANSFORMATION TABLE */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border: 1px solid var(--black);
+      box-shadow: 12px 12px 0 var(--black);
+      background: var(--white);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .compare-grid:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 16px 16px 0 var(--black);
+    }
+
+    .compare-col {
+      padding: 44px;
+    }
+
+    .compare-col:first-child {
+      border-right: 1px solid var(--black);
+      background: #F8F8F8;
+    }
+
+    .compare-col h3 {
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .compare-list {
+      list-style: none;
+    }
+
+    .compare-list li {
+      font-size: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--gray-mid);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .compare-col:last-child .compare-list li {
+      color: var(--black);
+    }
+
+    .compare-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* MATRIZ MIND */
+    .desert-intro {
+      border-left: 2px solid var(--black);
+      padding-left: 28px;
+      margin-bottom: 64px;
+      max-width: 780px;
+    }
+
+    .desert-intro p {
+      font-size: 16px;
+      color: var(--gray-mid);
+      line-height: 1.8;
+    }
+
+    .matriz-wrapper {
+      border: 1px solid var(--black);
+      box-shadow: 12px 12px 0 var(--black);
+      background: var(--white);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .matriz-wrapper:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 16px 16px 0 var(--black);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pillar-card {
+      padding: 44px;
+      border-bottom: 1px solid var(--black);
+      transition: background-color 0.3s ease;
+    }
+
+    .pillar-card:hover {
+      background-color: #F8F8F8;
+    }
+
+    .pillar-card:nth-child(odd) {
+      border-right: 1px solid var(--black);
+    }
+
+    .pillar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .pillar-idx {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+
+    .pillar-icon {
+      width: 32px;
+      height: 32px;
+      color: var(--black);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pillar-card:hover .pillar-icon {
+      transform: scale(1.14) rotate(4deg);
+    }
+
+    .pillar-card h3 {
+      font-weight: 400;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    .pillar-card p {
+      font-size: 14px;
+      color: var(--gray-mid);
+      line-height: 1.75;
+    }
+
+    .compass-bar {
+      padding: 44px;
+      background: var(--black);
+      color: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .compass-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .compass-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--white);
+      flex-shrink: 0;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .compass-bar:hover .compass-icon {
+      transform: rotate(45deg);
+    }
+
+    .compass-bar h3 {
+      font-weight: 300;
+      font-size: 22px;
+    }
+
+    .compass-bar p {
+      font-size: 14px;
+      color: var(--gray-light);
+      max-width: 720px;
+      line-height: 1.75;
+    }
+
+    /* FORMAT SECTION */
+    .format-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--black);
+      box-shadow: 12px 12px 0 var(--black);
+    }
+
+    .format-card {
+      padding: 44px 36px;
+      border-right: 1px solid var(--black);
+      transition: background-color 0.3s ease;
+    }
+
+    .format-card:last-child {
+      border-right: none;
+    }
+
+    .format-card:hover {
+      background-color: #F8F8F8;
+    }
+
+    .format-card span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 14px;
+    }
+
+    .format-card h3 {
+      font-weight: 400;
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .format-card p {
+      font-size: 14px;
+      color: var(--gray-mid);
+      line-height: 1.7;
+    }
+
+    /* FILTER SECTION (DARK) */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border: 1px solid var(--border-dark);
+    }
+
+    .filter-col {
+      padding: 44px;
+      background: var(--graphite);
+      transition: background-color 0.3s ease;
+    }
+
+    .filter-col:hover {
+      background-color: var(--graphite-hover);
+    }
+
+    .filter-col:first-child {
+      border-right: 1px solid var(--border-dark);
+    }
+
+    .filter-col h3 {
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .filter-list {
+      list-style: none;
+    }
+
+    .filter-list li {
+      font-size: 14px;
+      color: var(--gray-light);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-dark);
+      line-height: 1.65;
+    }
+
+    .filter-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* FAQ */
+    .faq-list {
+      border-top: 1px solid var(--black);
+    }
+
+    details.faq-item {
+      border-bottom: 1px solid var(--black);
+      padding: 28px 0;
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 400;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      transition: opacity 0.2s ease;
+    }
+
+    details.faq-item summary:hover {
+      opacity: 0.72;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 22px;
+      font-weight: 300;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "—";
+    }
+
+    details.faq-item p {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--gray-mid);
+      max-width: 780px;
+      line-height: 1.75;
+    }
+
+    /* FINAL CTA */
+    .cta-box {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cta-brain {
+      margin: 0 auto 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cta-brain img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cta-brain img:hover {
+      transform: scale(1.06);
+    }
+
+    .cta-signature {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 14px;
+    }
+
+    .cta-box h2 {
+      margin-bottom: 18px;
+    }
+
+    .cta-box p.cta-desc {
+      font-size: 15px;
+      color: var(--gray-mid);
+      margin-bottom: 36px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 64px 0 40px;
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    footer .brand {
+      color: var(--black);
+    }
+
+    footer .monogram {
+      border-color: var(--black);
+    }
+
+    footer .brand:hover .monogram {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .footer-signature {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-top: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--black);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: border-color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      border-bottom-color: var(--black);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+
+    /* ANIMAÇÕES SEGURAS (NUNCA DEIXAM A TELA EM BRANCO) */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-animate {
+      animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.14s; }
+    .delay-3 { animation-delay: 0.22s; }
+    .delay-4 { animation-delay: 0.30s; }
+    .delay-5 { animation-delay: 0.38s; }
+    .delay-6 { animation-delay: 0.46s; }
+
+    html.js-ready .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--stagger-delay, 0s);
+    }
+
+    html.js-ready .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .hero-specs, .pain-grid, .compare-grid, .pillars-grid, .format-grid, .filter-grid {
+        grid-template-columns: 1fr;
+      }
+      .compare-col:first-child, .pillar-card:nth-child(odd), .filter-col:first-child, .format-card {
+        border-right: none;
+      }
+      .compare-col:first-child, .format-card:not(:last-child) {
+        border-bottom: 1px solid var(--black);
+      }
+      .compass-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav.nav-links a.link {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="/" class="brand">
+        <div class="monogram">MS</div>
+        <span class="brand-name">Maju Sereno</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="link">← Voltar para Maju Sereno</a>
+        <a href="#matriz" class="link">A Matriz</a>
+        <a href="#formato" class="link">Formato</a>
+        <a href="#faq" class="link">FAQ</a>
+        <a href="https://msmcactus.hotmart.host/nova-pagina-86575abc-2963-47ac-a7c8-a76f34a89f70" target="_blank" rel="noopener" class="btn btn-white btn-sm magnetic-btn">Garantir Vaga</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO ESCURA IMERSIVA -->
+    <section class="hero">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-glow"></div>
+
+      <div class="container">
+        <div class="hero-brain-top hero-animate delay-1">
+          <img src="use-it-brain.jpg" alt="Use It — Mentoria MIND">
+        </div>
+        <span class="eyebrow-pill hero-animate delay-2">
+          <span class="eyebrow-dot"></span>
+          Mentoria MIND • Media Intelligence &amp; Decision
+        </span>
+        <h1 class="hero-animate delay-3">Chega de apertar botões no automático. É hora de liderar a estratégia.</h1>
+        <p class="hero-sub hero-animate delay-4">
+          Para profissionais e líderes de mídia paga que cansaram de aceitar "recomendações da plataforma" sem questionar. Desenvolva domínio técnico, visão crítica e segurança para defender suas análises — e ser reconhecida pelo seu mérito.
+        </p>
+        <div class="hero-actions hero-animate delay-5">
+          <a href="https://msmcactus.hotmart.host/nova-pagina-86575abc-2963-47ac-a7c8-a76f34a89f70" target="_blank" rel="noopener" class="btn btn-white magnetic-btn">Garantir Minha Vaga na Mentoria</a>
+          <a href="https://wa.me/5511989053764?text=Oi%20Maju!%20Vi%20a%20p%C3%A1gina%20da%20Mentoria%20MIND%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener" class="btn btn-dark-outline magnetic-btn">Tirar Dúvida no WhatsApp</a>
+        </div>
+        <div class="hero-specs hero-animate delay-6">
+          <div class="spec-item">
+            <span>Formato</span>
+            <strong>16 encontros individuais de 1h</strong>
+          </div>
+          <div class="spec-item">
+            <span>Metodologia</span>
+            <strong>Exercícios práticos &amp; casos reais</strong>
+          </div>
+          <div class="spec-item">
+            <span>Direcionamento</span>
+            <strong>Estratégia, Dados &amp; Liderança</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO STRIP — MARQUEE -->
+    <div class="manifesto-strip">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Curiosity drives growth</span>
+          <span>•</span>
+          <span>Media Intelligence &amp; Decision</span>
+          <span>•</span>
+          <span>Mulheres &amp; LGBTQI+ na liderança</span>
+          <span>•</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Curiosity drives growth</span>
+          <span>•</span>
+          <span>Media Intelligence &amp; Decision</span>
+          <span>•</span>
+          <span>Mulheres &amp; LGBTQI+ na liderança</span>
+          <span>•</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="dark-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">O Elefante na Sala</span>
+          <h2>A gente sabe o que acontece nos bastidores das campanhas.</h2>
+          <p class="section-desc">
+            Você já domina a operação ou até lidera entregas no dia a dia. Mas, na hora de defender uma tese na reunião ou conduzir pessoas com segurança, parece que existe um teto invisível.
+          </p>
+        </div>
+        <div class="pain-grid" data-stagger>
+          <div class="pain-card spotlight-card reveal">
+            <span class="pain-num">01 / O BLOQUEIO DA AUTOMAÇÃO</span>
+            <h3>O famoso "é recomendação da plataforma"</h3>
+            <p>Você sente que a IA e os algoritmos estão dirigindo o carro sozinhos, mas falta segurança técnica para puxar o freio, questionar padrões e argumentar com base no negócio.</p>
+          </div>
+          <div class="pain-card spotlight-card reveal">
+            <span class="pain-num">02 / SUPERFICIALIDADE</span>
+            <h3>Análise de dados na superfície</h3>
+            <p>Na correria das entregas, você olha métricas imediatas, mas trava na hora de cruzar indicadores profundos e antecipar gargalos reais de funil antes que o resultado caia.</p>
+          </div>
+          <div class="pain-card spotlight-card reveal">
+            <span class="pain-num">03 / INVISIBILIDADE</span>
+            <h3>O teatro corporativo</h3>
+            <p>Você vê gente falando bonito e ganhando espaço sem dominar metade da profundidade técnica e analítica que você sustenta nos bastidores.</p>
+          </div>
+          <div class="pain-card spotlight-card reveal">
+            <span class="pain-num">04 / AMBIENTE</span>
+            <h3>A solidão de quem questiona</h3>
+            <p>Falta um espaço seguro — especialmente para mulheres e pessoas LGBTQI+ — para trocar ideias de alto nível, testar hipóteses e liderar sem precisar vestir uma armadura o tempo todo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">A Virada de Chave</span>
+          <h2>O que muda quando você assume o controle da mesa</h2>
+        </div>
+        <div class="compare-grid reveal">
+          <div class="compare-col">
+            <h3>No piloto automático (Hoje)</h3>
+            <ul class="compare-list">
+              <li>— Aceita configurações padrão por insegurança de errar.</li>
+              <li>— Sente frio na barriga antes de apresentar resultados para liderança ou clientes.</li>
+              <li>— Fica refém das métricas que a plataforma escolhe mostrar.</li>
+              <li>— Sabe executar ou cobrar tarefas, mas sente dificuldade para direcionar pessoas e decisões.</li>
+            </ul>
+          </div>
+          <div class="compare-col">
+            <h3>Com a Matriz MIND (Depois da Mentoria)</h3>
+            <ul class="compare-list">
+              <li>+ Cria, testa e valida hipóteses baseadas na realidade do negócio.</li>
+              <li>+ Defende cortes, testes e realocações de verba com dados irrefutáveis.</li>
+              <li>+ Usa a IA como ferramenta, mantendo o pensamento crítico no comando.</li>
+              <li>+ Posiciona-se como referência técnica e desenvolve potenciais na sua equipe.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="matriz">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Metodologia</span>
+          <h2>A Matriz MIND</h2>
+        </div>
+
+        <div class="desert-intro reveal">
+          <p>
+            O mercado de mídia paga é um ambiente cheio de variações, algoritmos em constante evolução e pouco tempo para refletir. Nesse cenário, quem apenas reage às mudanças sem fortalecer sua leitura crítica não sustenta decisões. A <strong>Matriz MIND</strong> estrutura rigor analítico, inteligência de dados e autonomia estratégica para você liderar com clareza mesmo sob pressão.
+          </p>
+        </div>
+
+        <div class="matriz-wrapper reveal">
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <div class="pillar-top">
+                <span class="pillar-idx">Pilar 01 • Ampulheta</span>
+                <svg class="pillar-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M8 4H24M8 28H24M10 4C10 11 16 14 16 16C16 18 10 21 10 28M22 4C22 11 16 14 16 16C16 18 22 21 22 28"/>
+                </svg>
+              </div>
+              <h3>Domínio Técnico Avançado</h3>
+              <p>Evolução contínua sem atalhos. Aprofundamento real em Meta, Google e TikTok, segmentações avançadas, leitura crítica de atribuição e métricas que impactam o caixa do negócio.</p>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-top">
+                <span class="pillar-idx">Pilar 02 • Camaleão</span>
+                <svg class="pillar-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M26 16C26 21.5228 21.5228 26 16 26C10.4772 26 6 21.5228 6 16C6 11.5817 9.58172 8 14 8C17.3137 8 20 10.6863 20 14C20 16.2091 18.2091 18 16 18C14.8954 18 14 17.1046 14 16C14 15.4477 14.4477 15 15 15"/>
+                </svg>
+              </div>
+              <h3>Mentalidade Estratégica e Crítica</h3>
+              <p>Adaptabilidade inteligente ao contexto. Aprenda a ler o cenário, questionar recomendações automáticas e saber exatamente quando deixar o algoritmo atuar ou assumir o controle manual.</p>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-top">
+                <span class="pillar-idx">Pilar 03 • Sol</span>
+                <svg class="pillar-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <circle cx="16" cy="16" r="6"/>
+                  <path d="M16 3V7M16 25V29M3 16H7M25 16H29M6.8 6.8L9.6 9.6M22.4 22.4L25.2 25.2M25.2 6.8L22.4 9.6M9.6 22.4L6.8 25.2"/>
+                </svg>
+              </div>
+              <h3>Comunicação e Influência</h3>
+              <p>Não basta ter razão; é preciso clareza e presença. Traduza planilhas complexas em narrativas objetivas e impossíveis de ignorar por gestores, pares e clientes.</p>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-top">
+                <span class="pillar-idx">Pilar 04 • Espinho</span>
+                <svg class="pillar-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M16 4L26 26H6L16 4Z"/>
+                  <line x1="16" y1="12" x2="16" y2="26"/>
+                </svg>
+              </div>
+              <h3>Autonomia e Gestão Profissional</h3>
+              <p>Blindagem e protagonismo. Desenvolva firmeza para defender seu posicionamento, impor limites saudáveis e conduzir sua carreira ou equipe com segurança.</p>
+            </div>
+          </div>
+
+          <div class="compass-bar spotlight-card">
+            <div>
+              <div class="compass-header">
+                <svg class="compass-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <circle cx="16" cy="16" r="12"/>
+                  <polygon points="20.5,11.5 18,18 11.5,20.5 14,14"/>
+                </svg>
+                <h3>Acelerador Transversal: Bússola</h3>
+              </div>
+              <p>
+                Direcionamento contínuo ao longo de toda a jornada. Em cada encontro, realinhamos suas metas, analisamos desafios reais da sua rotina e ajustamos sua rota estratégica para acelerar decisões.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formato">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Dinâmica da Jornada</span>
+          <h2>Como funciona na prática</h2>
+          <p class="section-desc">
+            Sem aulas gravadas genéricas para assistir sozinha. A Mentoria MIND é construída sob medida em cima dos seus desafios reais.
+          </p>
+        </div>
+        <div class="format-grid reveal" data-stagger>
+          <div class="format-card">
+            <span>01 / Ritmo</span>
+            <h3>16 encontros individuais</h3>
+            <p>Sessões ao vivo de 1 hora cada, dedicadas exclusivamente à sua evolução técnica, visão de negócio e posicionamento.</p>
+          </div>
+          <div class="format-card">
+            <span>02 / Mão na Massa</span>
+            <h3>Exercícios práticos</h3>
+            <p>Atividades aplicadas entre os encontros para treinar diagnóstico de contas, construção de hipóteses e defesa de tese.</p>
+          </div>
+          <div class="format-card">
+            <span>03 / Direcionamento</span>
+            <h3>Laboratório real</h3>
+            <p>Trazemos os dilemas da sua operação ou gestão de time para a mesa, desenhando planos de ação claros e aplicáveis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Nota de Corte</span>
+          <h2>Sinceridade antes de tudo: essa mentoria é para você?</h2>
+        </div>
+        <div class="filter-grid" data-stagger>
+          <div class="filter-col spotlight-card reveal">
+            <h3>É para você se:</h3>
+            <ul class="filter-list">
+              <li>• Você atua com mídia paga (Júnior, Pleno ou Sênior) e já domina a operação básica das principais plataformas.</li>
+              <li>• Você é <strong>coordenadora ou supervisora</strong> e deseja se destacar, sair do operacional e melhorar a forma como gestiona pessoas e desenvolve potenciais.</li>
+              <li>• Você tem perfil questionador e busca reconhecimento técnico baseado em mérito e profundidade analítica.</li>
+            </ul>
+          </div>
+          <div class="filter-col spotlight-card reveal">
+            <h3>Não é para você se:</h3>
+            <ul class="filter-list">
+              <li>• Você nunca subiu uma campanha e procura um curso introdutório de "onde clicar" nas plataformas.</li>
+              <li>• Você busca fórmulas mágicas, atalhos passageiros ou hacks sem embasamento em dados e negócio.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Dúvidas Frequentes</span>
+          <h2>Perguntas &amp; Respostas</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>Já trabalho na área há anos ou estou na liderança. Não vai ser básico demais?</summary>
+            <p>De jeito nenhum. Aqui não ensinamos o básico de criação de campanha. O foco é análise crítica, leitura integrada de negócio, defesa de tese e liderança técnica de pessoas — exatamente o que falta para quem já domina a operação mas quer dar o próximo salto.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Vou conseguir aplicar os exercícios no meu trabalho atual?</summary>
+            <p>Sim. Os exercícios práticos e discussões dos 16 encontros são desenhados para que você teste hipóteses, estruture análises e conduza reuniões com muito mais segurança dentro do seu cenário real.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Como funciona o agendamento após a inscrição?</summary>
+            <p>Assim que você concluir sua inscrição pelo link oficial da Hotmart, você recebe as boas-vindas e alinhamos diretamente pelo WhatsApp os melhores horários para iniciarmos nossos 16 encontros individuais.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-brain">
+            <img src="use-it-brain.jpg" alt="Use It — Mentoria MIND">
+          </div>
+          <p class="cta-signature">Curiosity drives growth</p>
+          <h2>Pronta para sair do automático e liderar a estratégia?</h2>
+          <p class="cta-desc">Garanta sua vaga na Mentoria MIND e comece sua jornada de 16 encontros individuais com acompanhamento próximo.</p>
+          <div class="cta-buttons">
+            <a href="https://msmcactus.hotmart.host/nova-pagina-86575abc-2963-47ac-a7c8-a76f34a89f70" target="_blank" rel="noopener" class="btn btn-black magnetic-btn">Garantir Minha Vaga na Mentoria</a>
+            <a href="https://wa.me/5511989053764?text=Oi%20Maju!%20Quero%20saber%20mais%20sobre%20a%20Mentoria%20MIND." target="_blank" rel="noopener" class="btn btn-outline-light magnetic-btn">Falar com a Maju</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a href="/" class="brand">
+            <div class="monogram">MS</div>
+            <span class="brand-name">Maju Sereno</span>
+          </a>
+          <p class="footer-signature">Curiosity drives growth</p>
+        </div>
+        <div class="footer-links">
+          <a href="/">Página Principal</a>
+          <a href="https://www.instagram.com/maju.sereno" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/amajuabrao/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://wa.me/5511989053764" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Maju Sereno. Todos os direitos reservados.</span>
+        <span>São Paulo • Brasil</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.documentElement.classList.add('js-ready');
+
+      // 1. Barra de progresso de leitura
+      const progressBar = document.getElementById('scrollProgress');
+      if (progressBar) {
+        window.addEventListener('scroll', () => {
+          const scrollTop = window.scrollY;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+          progressBar.style.width = `${pct}%`;
+        }, { passive: true });
+      }
+
+      // 2. Stagger automático em grids
+      document.querySelectorAll('[data-stagger]').forEach((grid) => {
+        grid.querySelectorAll('.reveal').forEach((item, idx) => {
+          item.style.setProperty('--stagger-delay', `${idx * 0.11}s`);
+        });
+      });
+
+      // 3. Scroll Reveal com fallback garantido
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 4. Spotlight no cursor para cards escuros
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // 5. Efeito magnético nos botões
+      document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = (e.clientX - rect.left - rect.width / 2) * 0.14;
+          const y = (e.clientY - rect.top - rect.height / 2) * 0.18;
+          btn.style.transform = `translate(${x}px, ${y}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
