@@ -1,1624 +1,691 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Maju Sereno | Mentora, Líder e Estrategista de Mídia</title>
-
-  <meta name="description" content="Maju Sereno, mentora e estrategista de mídia. Experiência em planejamento, análise de dados, mensuração e desenvolvimento de profissionais de marketing.">
-
   <meta name="theme-color" content="#000000">
-
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="description" content="Maju Sereno, supervisora de mídia, mentora e estrategista. Experiência em planejamento, estratégia, análise de dados e operações de mídia na América Latina.">
+  <title>Maju Sereno | Mentora, Líder e Estrategista de Mídia</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <script>
-    window.va = window.va || function () {
-      (window.vaq = window.vaq || []).push(arguments);
-    };
-  </script>
-
-  <script defer src="/_vercel/insights/script.js"></script>
 
   <style>
     :root {
-      --bg-black: #000000;
-      --bordeaux: #AB052B;
-      --bordeaux-deep: #74051E;
-      --gray-base: #4B4B4B;
-      --gray-glass: rgba(75, 75, 75, 0.16);
+      --black: #000000;
+      --burgundy: #AB052B;
+      --burgundy-dark: #74051E;
+      --burgundy-glass: rgba(171,5,43,.14);
+      --gray: #4B4B4B;
       --white: #FFFFFF;
-      --white-soft: rgba(255, 255, 255, 0.80);
-      --white-muted: rgba(255, 255, 255, 0.56);
+      --white-soft: rgba(255,255,255,.82);
+      --white-muted: rgba(255,255,255,.60);
+      --line: rgba(255,255,255,.12);
+      --content: 1160px;
+      --header-height: 72px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 12px); }
     body {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
-      color: var(--white);
-
-      background:
-        radial-gradient(
-          circle at 80% 14%,
-          rgba(171, 5, 43, 0.08) 0%,
-          transparent 46%
-        ),
-        radial-gradient(
-          circle at 16% 52%,
-          rgba(75, 75, 75, 0.18) 0%,
-          transparent 52%
-        ),
-        linear-gradient(
-          180deg,
-          #000000 0%,
-          #050507 52%,
-          #000000 100%
-        );
-
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      position: relative;
+      min-width: 320px;
       overflow-x: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 82% 12%, rgba(171,5,43,.11), transparent 34rem),
+        radial-gradient(circle at 12% 48%, rgba(75,75,75,.18), transparent 38rem),
+        linear-gradient(180deg, #000 0%, #08080a 55%, #000 100%);
+      background-attachment: fixed;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    :focus-visible { outline: 2px solid var(--burgundy); outline-offset: 4px; }
 
-      background-image:
-        linear-gradient(
-          to right,
-          rgba(75, 75, 75, 0.06) 1px,
-          transparent 1px
-        ),
-        linear-gradient(
-          to bottom,
-          rgba(75, 75, 75, 0.06) 1px,
-          transparent 1px
-        );
-
-      background-size: 56px 56px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
+    /* Fundo dinâmico: partículas conectadas */
     #network-canvas {
       position: fixed;
       inset: 0;
+      z-index: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
       pointer-events: none;
+      opacity: .5;
     }
 
-    header,
-    main,
-    footer,
-    .marquee-strip {
-      position: relative;
-      z-index: 1;
+    header, main, footer, .ticker { position: relative; z-index: 1; }
+    .container { width: min(100% - 48px, var(--content)); margin-inline: auto; }
+    .accent { color: var(--burgundy); }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--white-muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
     }
-
-    .container {
-      width: 100%;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    .font-accent {
-      font-weight: 400;
-      font-style: italic;
-      color: var(--white);
-    }
-
-    .text-bordeaux {
-      color: var(--bordeaux);
-    }
-
-    /* Efeito de luz */
-
-    .blush-target {
-      position: relative;
-      overflow: hidden;
-      --mx: 50%;
-      --my: 50%;
-      --blush-opacity: 0;
-    }
-
-    .blush-target::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-
-      background: radial-gradient(
-        210px circle at var(--mx) var(--my),
-        rgba(171, 5, 43, 0.09) 0%,
-        rgba(75, 75, 75, 0.08) 50%,
-        transparent 78%
-      );
-
-      opacity: var(--blush-opacity);
-      transition: opacity 0.4s ease;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .blush-target > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .btn-primary.blush-target::before {
-      background: radial-gradient(
-        125px circle at var(--mx) var(--my),
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0.03) 55%,
-        transparent 80%
-      );
-    }
-
-    /* Animações */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition:
-        opacity 0.7s ease,
-        transform 0.7s ease;
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Cabeçalho */
 
     header {
-      background: rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
-      z-index: 100;
-      border-bottom: 1px solid rgba(75, 75, 75, 0.18);
+      z-index: 20;
+      background: rgba(0,0,0,.85);
+      border-bottom: 1px solid rgba(75,75,75,.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
     .nav-wrap {
+      min-height: var(--header-height);
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      min-height: 80px;
-      gap: 20px;
+      gap: 24px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--white);
-      flex-shrink: 0;
-    }
-
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
     .monogram {
-      width: 34px;
-      height: 34px;
-      background: var(--bordeaux);
+      position: relative;
+      width: 34px; height: 34px;
+      display: grid; place-items: center;
+      background: transparent;
       color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 500;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      transition: background-color 0.3s ease;
+      font-size: 11px; font-weight: 500; letter-spacing: .14em;
     }
-
-    .brand:hover .monogram {
-      background: var(--gray-base);
+    .monogram::before, .monogram::after {
+      content: ""; position: absolute; width: 9px; height: 9px;
+      border: 0 solid var(--burgundy);
     }
+    .monogram::before { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+    .monogram::after { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+    .brand-name { font-size: 14px; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; }
 
-    .brand-name {
-      font-weight: 400;
-      font-size: 17px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    nav.nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
-
-    nav.nav-links a.link {
-      text-decoration: none;
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 32px); }
+    .nav-links a, .footer-links a {
       color: var(--white-soft);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      transition: color 0.25s ease;
+      font-size: 11px; font-weight: 600; letter-spacing: .1em;
+      text-decoration: none; text-transform: uppercase;
+      transition: color .2s ease;
     }
+    .nav-links a:hover, .footer-links a:hover { color: var(--burgundy); }
 
-    nav.nav-links a.link:hover {
-      color: var(--bordeaux);
-    }
-
-    /* Botões */
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 15px 28px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border: 1px solid var(--bordeaux);
-      background: var(--bordeaux);
-      color: var(--white);
-      transition:
-        background-color 0.3s ease,
-        border-color 0.3s ease,
-        color 0.3s ease;
+    .menu-toggle {
+      display: none;
+      width: 44px; height: 44px;
+      border: 1px solid var(--line);
+      background: transparent; color: var(--white);
       cursor: pointer;
     }
+    .menu-toggle span { display: block; width: 18px; height: 1px; margin: 5px auto; background: currentColor; }
 
-    .btn:hover {
-      background: var(--bordeaux-deep);
-      border-color: var(--bordeaux-deep);
-    }
-
-    .btn-sm {
-      padding: 11px 20px;
-      font-size: 11px;
-    }
-
-    .btn-outline {
-      background: rgba(75, 75, 75, 0.20);
+    .button {
+      min-height: 46px;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 22px;
+      border: 1px solid var(--burgundy);
+      background: var(--burgundy);
       color: var(--white);
-      border-color: rgba(255, 255, 255, 0.18);
+      font-size: 11px; font-weight: 600; letter-spacing: .11em;
+      text-align: center; text-decoration: none; text-transform: uppercase;
+      transition: background .25s ease, border-color .25s ease, transform .25s ease;
     }
+    .button:hover { background: var(--burgundy-dark); border-color: var(--burgundy-dark); transform: translateY(-2px); }
+    .button.secondary { background: transparent; border-color: rgba(255,255,255,.25); }
+    .button.secondary:hover { border-color: var(--burgundy); background: rgba(171,5,43,.14); }
 
-    .btn-outline:hover {
-      background: rgba(75, 75, 75, 0.34);
-      border-color: var(--bordeaux);
-    }
-
-    /* Seção principal */
-
-    .hero {
-      padding: 64px 0 88px;
-
-      background: linear-gradient(
-        180deg,
-        rgba(75, 75, 75, 0.10) 0%,
-        rgba(0, 0, 0, 0.45) 100%
-      );
-    }
-
+    /* Hero */
+    .hero { padding: 56px 0 56px; }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.22fr 0.82fr;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
       align-items: center;
-      gap: 40px;
-      margin-bottom: 52px;
+      gap: clamp(28px, 5vw, 64px);
     }
 
-    .hero-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--white-soft);
-      padding: 6px 13px;
-
-      background: linear-gradient(
-        90deg,
-        rgba(171, 5, 43, 0.18) 0%,
-        rgba(75, 75, 75, 0.20) 100%
-      );
-
-      border-left: 2px solid var(--bordeaux);
+    .signature {
+      display: inline-flex; align-items: center; gap: 12px;
       margin-bottom: 18px;
+      color: var(--white-soft);
+      font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase;
     }
+    .signature::before { content: ""; width: 34px; height: 1px; background: var(--burgundy); }
+    .signature em { font-style: normal; color: var(--burgundy); }
 
     h1 {
-      font-weight: 300;
-      font-size: clamp(34px, 4.5vw, 54px);
-      line-height: 1.15;
-      letter-spacing: -0.015em;
-      margin-bottom: 24px;
-      color: var(--white);
+      max-width: 700px;
+      margin-bottom: 20px;
+      font-size: clamp(32px, 4.2vw, 52px);
+      font-weight: 300; letter-spacing: -.03em; line-height: 1.14;
     }
+    .hero-copy { max-width: 620px; margin-bottom: 26px; color: var(--white-soft); font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    .hero-sub {
-      font-size: 16px;
-      color: var(--white-soft);
-      max-width: 620px;
-      margin-bottom: 36px;
-      line-height: 1.75;
+    /* Foto integrada ao fundo: bordas esfumadas em todos os lados + brilho bordô atrás */
+    .photo-wrap {
+      position: relative; display: flex; justify-content: flex-end; align-items: flex-end; min-width: 0;
+      margin-right: calc((min(100vw - 48px, var(--content)) - 100vw) / 2);
     }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
+    .photo-wrap::before {
+      content: "";
+      position: absolute;
+      width: 92%; aspect-ratio: 1;
+      left: 50%; top: 52%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(171,5,43,.38) 0%, rgba(171,5,43,.12) 42%, transparent 70%);
+      filter: blur(18px);
+      pointer-events: none;
     }
-
-    /* Fotografia */
-
-    .hero-photo-native {
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      background: transparent;
-      padding: 0;
-    }
-
     .hero-photo {
-      width: 100%;
-      max-width: 410px;
-      height: auto;
+      position: relative;
       display: block;
-      background: transparent;
-
-      -webkit-mask-image: radial-gradient(
-        ellipse 84% 88% at 50% 44%,
-        #000000 58%,
-        transparent 100%
-      );
-
-      mask-image: radial-gradient(
-        ellipse 84% 88% at 50% 44%,
-        #000000 58%,
-        transparent 100%
-      );
+      width: min(100%, 480px);
+      max-height: 580px;
+      object-fit: contain;
+      object-position: right bottom;
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, #000 14%, #000 60%, transparent 100%),
+        linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to bottom, transparent 0%, #000 14%, #000 60%, transparent 100%),
+        linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%);
+      mask-composite: intersect;
     }
 
-    /* Indicadores */
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .metric-card {
+    .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
+    .proof-card {
       min-width: 0;
-      padding: 28px;
-
-      background: linear-gradient(
-        155deg,
-        rgba(75, 75, 75, 0.18) 0%,
-        rgba(10, 10, 12, 0.72) 100%
-      );
-
-      border-bottom: 2px solid rgba(171, 5, 43, 0.55);
-      transition: background 0.3s ease;
+      padding: 22px 24px;
+      border: 0;
+      background: linear-gradient(145deg, rgba(75,75,75,.2), rgba(10,10,12,.78));
     }
+    .proof-number { display: block; margin-bottom: 6px; font-size: clamp(21px, 2.2vw, 28px); font-weight: 300; line-height: 1.25; }
+    .proof-label { color: var(--white-muted); font-size: 12px; line-height: 1.6; }
 
-    .metric-card:hover {
-      background: linear-gradient(
-        155deg,
-        rgba(75, 75, 75, 0.25) 0%,
-        rgba(171, 5, 43, 0.10) 100%
-      );
-    }
-
-    .metric-num {
-      display: block;
-      font-weight: 300;
-      font-size: clamp(24px, 2.7vw, 32px);
-      line-height: 1.2;
-      color: var(--white);
-      margin-bottom: 8px;
-    }
-
-    .metric-label {
-      font-size: 13.5px;
-      color: var(--white-soft);
-      line-height: 1.55;
-    }
-
-    /* Faixa de texto */
-
-    .marquee-strip {
-      background: linear-gradient(
-        90deg,
-        rgba(75, 75, 75, 0.16) 0%,
-        rgba(171, 5, 43, 0.08) 50%,
-        rgba(75, 75, 75, 0.16) 100%
-      );
-
-      color: var(--white);
-      padding: 18px 0;
-      overflow: hidden;
+    .ticker {
+      overflow: hidden; padding: 14px 0;
+      border-block: 1px solid rgba(255,255,255,.06);
+      background: linear-gradient(90deg, rgba(75,75,75,.14), rgba(171,5,43,.09), rgba(75,75,75,.14));
       white-space: nowrap;
-      user-select: none;
     }
+    .ticker-track { display: flex; width: max-content; animation: ticker 34s linear infinite; }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    .ticker-group { display: flex; align-items: center; flex-shrink: 0; }
+    .ticker-item { padding-inline: 22px; color: var(--white-soft); font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .ticker-item::after { content: "•"; padding-left: 44px; color: var(--burgundy); }
+    @keyframes ticker { to { transform: translateX(-50%); } }
 
-    .marquee-track {
-      display: inline-flex;
-      width: max-content;
-      animation: marquee-scroll 38s linear infinite;
+    /* Seções: espaçamento reduzido + brilho bordô translúcido ao passar o mouse */
+    section.content-section { position: relative; padding: 60px 0; isolation: isolate; }
+    section.content-section::before {
+      content: "";
+      position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(180deg, transparent, rgba(171,5,43,.10) 50%, transparent);
+      opacity: 0;
+      transition: opacity .5s ease;
+      pointer-events: none;
     }
+    section.content-section:hover::before { opacity: 1; }
 
-    .marquee-strip:hover .marquee-track {
-      animation-play-state: paused;
+    .section-heading { max-width: 800px; margin-bottom: 30px; }
+    h2 { margin-bottom: 16px; font-size: clamp(24px, 3vw, 34px); font-weight: 300; letter-spacing: -.02em; line-height: 1.22; }
+    .section-copy { color: var(--white-soft); font-size: 14px; line-height: 1.85; }
+    .section-copy + .section-copy { margin-top: 12px; }
+    .section-copy strong { color: var(--white); font-weight: 600; }
+
+    .belief-section { background: linear-gradient(180deg, rgba(75,75,75,.07), rgba(0,0,0,.18)); border-block: 1px solid rgba(255,255,255,.045); }
+    .belief-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
+
+    .principles { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .principle { padding: 20px; border: 0; background: rgba(75,75,75,.14); }
+    .principle-number { display: block; margin-bottom: 10px; color: var(--burgundy); font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+    .principle h3 { margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+    .principle p { color: var(--white-muted); font-size: 12px; line-height: 1.65; }
+
+    .experience-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 30px; }
+    .experience-grid.first { margin-top: 0; }
+    .experience-card { padding: 24px; border: 0; background: linear-gradient(145deg, rgba(75,75,75,.17), rgba(10,10,12,.72)); }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 36px; align-items: start; }
+    .about-grid .section-heading { max-width: none; margin-bottom: 0; }
+    .experience-card h3 { margin-bottom: 9px; font-size: 16px; font-weight: 500; }
+    .experience-card p, .experience-card li { color: var(--white-soft); font-size: 13px; line-height: 1.75; }
+    .experience-card ul { padding-left: 18px; }
+    .experience-card li + li { margin-top: 4px; }
+
+    /* Hover bordô translúcido nos blocos */
+    .proof-card, .principle, .experience-card, .closing-panel {
+      transition: background-color .35s ease, box-shadow .35s ease, transform .35s ease;
     }
-
-    .marquee-content {
-      display: inline-flex;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--white-soft);
+    .proof-card:hover, .principle:hover, .experience-card:hover, .closing-panel:hover {
+      background-color: var(--burgundy-glass);
+      box-shadow: 0 10px 34px -14px rgba(171,5,43,.55);
     }
+    .proof-card:hover, .experience-card:hover { transform: translateY(-3px); }
 
-    .marquee-content span.dot {
-      color: var(--bordeaux);
-      margin: 0 22px;
-    }
+    .closing-section { padding: 56px 0 64px; }
+    .closing-panel { padding: clamp(26px, 4vw, 44px); border: 0; background: linear-gradient(145deg, rgba(75,75,75,.2), rgba(10,10,12,.82)); }
+    .closing-panel h2 { max-width: 760px; margin-bottom: 12px; }
+    .closing-panel p { max-width: 720px; color: var(--white-soft); font-size: 14px; line-height: 1.8; }
+    .closing-panel .button { margin-top: 22px; }
 
-    .marquee-accent {
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      color: var(--white);
-    }
+    footer { padding: 36px 0 22px; border-top: 1px solid rgba(75,75,75,.3); background: #000; }
+    .footer-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 22px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .social-links { display: flex; gap: 10px; }
+    .social-link { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.13); color: var(--white-soft); text-decoration: none; font-size: 11px; font-weight: 600; transition: background .2s ease, border-color .2s ease; }
+    .social-link:hover { background: var(--burgundy); border-color: var(--burgundy); color: var(--white); }
+    .copyright { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(75,75,75,.25); color: var(--white-muted); font-size: 11px; text-align: center; }
 
-    @keyframes marquee-scroll {
-      0% {
-        transform: translateX(0);
-      }
-
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
-    /* Seções */
-
-    section {
-      padding: 100px 0;
-    }
-
-    .section-overlay {
-      background: linear-gradient(
-        180deg,
-        rgba(75, 75, 75, 0.08) 0%,
-        rgba(0, 0, 0, 0.26) 100%
-      );
-    }
-
-    .section-header {
-      max-width: 820px;
-    }
-
-    .section-tag {
-      display: inline-block;
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--white-soft);
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    h2 {
-      font-weight: 300;
-      font-size: clamp(26px, 3.4vw, 38px);
-      line-height: 1.24;
-      margin-bottom: 24px;
-      color: var(--white);
-    }
-
-    .section-desc {
-      font-size: 15.5px;
-      color: var(--white-soft);
-      line-height: 1.8;
-      margin-bottom: 18px;
-    }
-
-    .section-desc strong {
-      color: var(--white);
-      font-weight: 600;
-    }
-
-    /* Frentes de atuação */
-
-    .fronts-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      margin-top: 44px;
-    }
-
-    .front-card {
-      padding: 38px 30px;
-
-      background: linear-gradient(
-        155deg,
-        rgba(75, 75, 75, 0.18) 0%,
-        rgba(10, 10, 12, 0.78) 100%
-      );
-
-      border-top: 2px solid rgba(171, 5, 43, 0.65);
-
-      transition:
-        background 0.3s ease,
-        transform 0.3s ease;
-    }
-
-    .front-card:hover {
-      background: linear-gradient(
-        155deg,
-        rgba(75, 75, 75, 0.26) 0%,
-        rgba(171, 5, 43, 0.08) 100%
-      );
-
-      transform: translateY(-3px);
-    }
-
-    .front-num {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      color: var(--bordeaux);
-      margin-bottom: 14px;
-    }
-
-    .front-card h3 {
-      font-weight: 500;
-      font-size: 19px;
-      margin-bottom: 14px;
-      color: var(--white);
-    }
-
-    .front-card p {
-      font-size: 14px;
-      color: var(--white-soft);
-      line-height: 1.72;
-    }
-
-    /* Chamada para mentoria */
-
-    .bridge-box {
-      padding: 52px 48px;
-
-      background: linear-gradient(
-        145deg,
-        rgba(75, 75, 75, 0.18) 0%,
-        rgba(10, 10, 12, 0.84) 100%
-      );
-
-      border-left: 3px solid var(--bordeaux);
-
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 40px;
-    }
-
-    .bridge-box-content {
-      max-width: 660px;
-    }
-
-    .bridge-box h3 {
-      font-weight: 400;
-      font-size: 24px;
-      margin-bottom: 14px;
-      color: var(--white);
-    }
-
-    .bridge-box p {
-      font-size: 15px;
-      color: var(--white-soft);
-      line-height: 1.75;
-    }
-
-    .bridge-box-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    /* Rodapé */
-
-    .footer-social-icons {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .footer-social-btn {
-      width: 42px;
-      height: 42px;
-      background: rgba(75, 75, 75, 0.20);
-      color: var(--white);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition:
-        background-color 0.25s ease,
-        color 0.25s ease;
-    }
-
-    .footer-social-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
-
-    .footer-social-btn:hover {
-      background: var(--bordeaux);
-      color: var(--white);
-    }
-
-    footer {
-      padding: 56px 0;
-      background: #000000;
-      color: var(--white);
-      border-top: 1px solid rgba(75, 75, 75, 0.25);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 24px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--white-soft);
-      transition: color 0.25s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--bordeaux);
-    }
-
-    .copyright {
-      width: 100%;
-      font-size: 12px;
-      color: var(--white-muted);
-      text-align: center;
-      padding-top: 16px;
-      border-top: 1px solid rgba(75, 75, 75, 0.18);
-    }
-
-    /* Acessibilidade */
-
-    a:focus-visible {
-      outline: 2px solid var(--bordeaux);
-      outline-offset: 4px;
-    }
-
-    /* Tablets */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
+      .hero { padding: 38px 0 48px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .photo-wrap { grid-row: 1; }
+      .hero-photo { width: min(70%, 300px); max-height: 380px; }
+      .hero-content { grid-row: 2; }
+      .belief-grid, .about-grid { grid-template-columns: 1fr; gap: 24px; }
+      .photo-wrap { margin-right: -18px; justify-content: center; }
+      .nav-links {
+        position: absolute; top: calc(100% + 1px); left: 0; right: 0;
+        display: none; padding: 22px 24px 26px;
+        align-items: stretch; flex-direction: column; gap: 20px;
+        background: rgba(0,0,0,.97); border-bottom: 1px solid var(--line);
       }
-
-      .hero-photo-native {
-        order: -1;
-      }
-
-      .hero-photo {
-        max-width: 290px;
-      }
-
-      .metrics-grid,
-      .fronts-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .bridge-box {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 36px 24px;
-      }
-
-      .bridge-box-actions {
-        width: 100%;
-      }
-
-      nav.nav-links {
-        gap: 14px;
-      }
-
-      nav.nav-links a.link {
-        display: none;
-      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
     }
 
-    /* Celulares */
-
-    @media (max-width: 600px) {
-      .container {
-        padding: 0 20px;
-      }
-
-      .nav-wrap {
-        min-height: 70px;
-      }
-
-      .brand-name {
-        font-size: 14px;
-      }
-
-      .nav-wrap .btn {
-        padding: 10px 13px;
-        font-size: 9px;
-        letter-spacing: 0.08em;
-      }
-
-      .hero {
-        padding: 44px 0 64px;
-      }
-
-      .hero-grid {
-        gap: 24px;
-        margin-bottom: 36px;
-      }
-
-      .hero-photo {
-        max-width: 240px;
-      }
-
-      .hero-badge {
-        font-size: 9px;
-        letter-spacing: 0.12em;
-      }
-
-      h1 {
-        font-size: clamp(32px, 9vw, 42px);
-        margin-bottom: 18px;
-      }
-
-      .hero-sub {
-        font-size: 14px;
-        margin-bottom: 26px;
-      }
-
-      .hero-actions {
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .hero-actions .btn {
-        width: 100%;
-      }
-
-      .metrics-grid {
-        gap: 14px;
-      }
-
-      .metric-card {
-        padding: 23px;
-      }
-
-      .metric-num {
-        font-size: 27px;
-      }
-
-      section {
-        padding: 68px 0;
-      }
-
-      h2 {
-        font-size: 29px;
-      }
-
-      .section-desc {
-        font-size: 14px;
-      }
-
-      .fronts-grid {
-        gap: 16px;
-        margin-top: 30px;
-      }
-
-      .front-card {
-        padding: 28px 24px;
-      }
-
-      .bridge-box {
-        padding: 30px 22px;
-        gap: 24px;
-      }
-
-      .bridge-box h3 {
-        font-size: 21px;
-      }
-
-      .bridge-box p {
-        font-size: 14px;
-      }
-
-      .bridge-box-actions .btn {
-        width: 100%;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-      }
-
-      .footer-links {
-        justify-content: center;
-        gap: 16px;
-      }
-
-      .footer-links a {
-        font-size: 10px;
-      }
-
-      footer {
-        padding: 42px 0;
-      }
+    @media (max-width: 620px) {
+      :root { --header-height: 66px; }
+      .container { width: min(100% - 36px, var(--content)); }
+      .brand-name { font-size: 13px; }
+      .hero-photo { width: min(68%, 240px); max-height: 310px; }
+      .signature { font-size: 10px; letter-spacing: .18em; }
+      h1 { font-size: clamp(30px, 9vw, 40px); }
+      .hero-copy { font-size: 14px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .proof-grid { grid-template-columns: 1fr; margin-top: 34px; gap: 12px; }
+      section.content-section { padding: 46px 0; }
+      .principles, .experience-grid { grid-template-columns: 1fr; }
+      .closing-section { padding: 42px 0 52px; }
+      .footer-top { flex-direction: column; align-items: center; text-align: center; }
+      .footer-links { justify-content: center; gap: 14px 18px; }
     }
-
-    /* Redução de movimento */
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 
 <body>
-
   <canvas id="network-canvas" aria-hidden="true"></canvas>
 
   <header>
     <div class="container nav-wrap">
-
-      <a href="index.html" class="brand" aria-label="Maju Sereno, página inicial">
-        <div class="monogram">MS</div>
+      <a class="brand" href="#inicio" aria-label="Maju Sereno, início">
+        <span class="monogram">MS</span>
         <span class="brand-name">Maju Sereno</span>
       </a>
 
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#topo" class="link">Início</a>
-        <a href="#sobre-mim" class="link">Sobre Mim</a>
-        <a href="#frentes" class="link">Frentes</a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-navigation">
+        <span></span><span></span>
+      </button>
 
-        <a href="mentoria-vetor.html" class="btn btn-primary btn-sm blush-target">
-          <span>Mentoria VETOR</span>
-        </a>
+      <nav class="nav-links" id="main-navigation" aria-label="Navegação principal">
+        <a href="#sobre">Sobre mim</a>
+        <a href="#posicionamento">Movimento</a>
+        <a href="#metodologia">Metodologia</a>
       </nav>
-
     </div>
   </header>
 
   <main>
-
-    <!-- Apresentação -->
-
-    <section class="hero" id="topo">
-
+    <section class="hero" id="inicio">
       <div class="container">
-
         <div class="hero-grid">
+          <div class="hero-content reveal">
+            <span class="signature"><em>Curiosity</em> drives growth</span>
+            <h1>Mentora, Líder e <span class="accent">Estrategista de Mídia</span></h1>
+            <p class="hero-copy">
+              Acredito em um mercado de mídia que reconheça conhecimento, competência e pensamento crítico. Compartilho minha experiência em planejamento, estratégia e análise para ampliar a participação de profissionais nas decisões e defender ambientes em que aprender, questionar e propor tenham espaço.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#posicionamento">Conheça meu posicionamento</a>
+              <a class="button secondary" href="#sobre">Sobre mim</a>
+            </div>
+          </div>
+
+          <div class="photo-wrap reveal">
+            <img class="hero-photo" src="foto-maju.png" alt="Retrato de Maju Sereno" fetchpriority="high">
+          </div>
+        </div>
+
+        <div class="proof-grid reveal" aria-label="Experiência profissional em números">
+          <article class="proof-card">
+            <span class="proof-number">+US$ 43 milhões</span>
+            <p class="proof-label">Em investimentos de mídia gerenciados ao longo da carreira.</p>
+          </article>
+          <article class="proof-card">
+            <span class="proof-number">+500 profissionais</span>
+            <p class="proof-label">Capacitados em Google Ads, Meta Ads e marketing digital.</p>
+          </article>
+          <article class="proof-card">
+            <span class="proof-number">7 países</span>
+            <p class="proof-label">Atuação em operações de ecommerce na América Latina.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Temas centrais">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span class="ticker-item">Competência precisa ter voz</span>
+          <span class="ticker-item">Pensamento crítico</span>
+          <span class="ticker-item">Reconhecimento profissional</span>
+          <span class="ticker-item">Conhecimento técnico</span>
+          <span class="ticker-item">Desenvolvimento</span>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span class="ticker-item">Competência precisa ter voz</span>
+          <span class="ticker-item">Pensamento crítico</span>
+          <span class="ticker-item">Reconhecimento profissional</span>
+          <span class="ticker-item">Conhecimento técnico</span>
+          <span class="ticker-item">Desenvolvimento</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="content-section" id="sobre">
+      <div class="container">
+        <div class="about-grid">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Sobre mim</span>
+          <h2>Uma trajetória entre <span class="accent">educação, tecnologia e estratégia</span></h2>
+          <p class="section-copy">
+            Comecei em <strong>Automação e Manufatura Digital</strong> e construí a base da minha carreira em sala de aula, como professora de Física e Matemática. Ali aprendi a explicar o que é complexo, organizar raciocínios e estimular perguntas, habilidades que levo para a mídia até hoje.
+          </p>
+          <p class="section-copy">
+            Em 2020, durante a pandemia, migrei para o marketing digital e continuei ensinando, agora sobre mídia. Aprofundei a formação com os MBAs em <strong>Marketing Estratégico</strong> e <strong>Big Data e Comunicação</strong> e, atualmente, curso o terceiro, em <strong>Marketing Analytics e Growth</strong>.
+          </p>
+          <p class="section-copy">
+            Hoje, supervisiono o planejamento e a estratégia de mídia de operações de ecommerce em <strong>sete países da América Latina</strong>, conectando análise de mercado, indicadores, projeções e decisões de investimento.
+          </p>
+        </div>
+
+          <article class="experience-card reveal">
+            <span class="eyebrow">Marcas e mercados</span>
+            <h3>Operações em diferentes segmentos</h3>
+            <ul>
+              <li>SmartFit México.</li>
+              <li>Chevrolet LATAM.</li>
+              <li>Estée Lauder Companies LATAM.</li>
+              <li>Ecommerce em sete países da América Latina.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section belief-section" id="posicionamento">
+      <div class="container">
+        <div class="belief-grid">
+          <div class="reveal">
+            <span class="eyebrow">Movimento</span>
+            <h2>Um mercado em que <span class="accent">competência tenha espaço</span></h2>
+            <p class="section-copy">
+              Ao longo da minha experiência, encontrei profissionais preparados que não tinham espaço para participar das decisões, enquanto reconhecimento e oportunidades nem sempre acompanhavam a competência entregue.
+            </p>
+            <p class="section-copy">
+              Acredito que precisamos questionar práticas que normalizam favoritismo, desvalorizam conhecimento e confundem liderança com autoridade. Não se trata de transformar toda divergência em conflito, e sim de construir relações em que argumentos sejam considerados, conhecimento seja respeitado e desenvolvimento faça parte da responsabilidade de quem lidera.
+            </p>
+          </div>
 
           <div class="reveal">
-
-            <span class="hero-badge">
-              Operações de mídia · Análise de dados · Mensuração
-            </span>
-
-            <h1>
-              Mentora, Líder e
-              <span class="text-bordeaux">Estrategista de Mídia</span>
-            </h1>
-
-            <p class="hero-sub">
-              Uno experiência em operações de mídia, análise de dados e mensuração para desenvolver profissionais capazes de interpretar resultados, questionar indicadores e transformar análises em decisões estratégicas.
-            </p>
-
-            <div class="hero-actions">
-
-              <a href="mentoria-vetor.html" class="btn btn-primary blush-target">
-                <span>Conhecer a Mentoria VETOR</span>
-              </a>
-
-              <a href="#sobre-mim" class="btn btn-outline blush-target">
-                <span>Minha Trajetória</span>
-              </a>
-
+            <div class="principles">
+              <article class="principle">
+                <span class="principle-number">01</span>
+                <h3>Reconhecimento</h3>
+                <p>Oportunidades precisam considerar capacidade, contribuição e consistência.</p>
+              </article>
+              <article class="principle">
+                <span class="principle-number">02</span>
+                <h3>Pensamento crítico</h3>
+                <p>Questionar dados, recomendações e decisões faz parte do trabalho em mídia.</p>
+              </article>
+              <article class="principle">
+                <span class="principle-number">03</span>
+                <h3>Responsabilidade da liderança</h3>
+                <p>Gerir pessoas também significa orientar, ensinar e criar condições para evoluir.</p>
+              </article>
+              <article class="principle">
+                <span class="principle-number">04</span>
+                <h3>Autonomia</h3>
+                <p>Cada profissional assume a responsabilidade pelo próprio aprendizado.</p>
+              </article>
             </div>
-
           </div>
-
-          <div class="hero-photo-native reveal">
-
-            <img
-              src="foto-maju.png"
-              alt="Maju Sereno"
-              class="hero-photo"
-              loading="eager"
-              onerror="this.parentElement.style.display='none';"
-            >
-
-          </div>
-
         </div>
-
-        <!-- Indicadores de experiência -->
-
-        <div class="metrics-grid reveal">
-
-          <div class="metric-card blush-target">
-            <span class="metric-num">+USD 40 milhões</span>
-            <p class="metric-label">
-              Mais de USD 40 milhões gerenciados.
-            </p>
-          </div>
-
-          <div class="metric-card blush-target">
-            <span class="metric-num">+500 profissionais</span>
-            <p class="metric-label">
-              Mais de 500 profissionais capacitados.
-            </p>
-          </div>
-
-          <div class="metric-card blush-target">
-            <span class="metric-num">Contas LATAM</span>
-            <p class="metric-label">
-              Atuação em contas LATAM.
-            </p>
-          </div>
-
-        </div>
-
       </div>
-
     </section>
 
-    <!-- Faixa de posicionamento -->
-
-    <div class="marquee-strip" aria-label="Áreas de atuação">
-
-      <div class="marquee-track">
-
-        <div class="marquee-content">
-
-          <span class="marquee-accent">Curiosity drives growth</span>
-          <span class="dot">•</span>
-          <span>Data &amp; Measurement</span>
-          <span class="dot">•</span>
-          <span>Estratégia</span>
-          <span class="dot">•</span>
-          <span>Mídia Paga</span>
-          <span class="dot">•</span>
-          <span>Mentoria VETOR</span>
-          <span class="dot">•</span>
-
-        </div>
-
-        <div class="marquee-content" aria-hidden="true">
-
-          <span class="marquee-accent">Curiosity drives growth</span>
-          <span class="dot">•</span>
-          <span>Data &amp; Measurement</span>
-          <span class="dot">•</span>
-          <span>Estratégia</span>
-          <span class="dot">•</span>
-          <span>Mídia Paga</span>
-          <span class="dot">•</span>
-          <span>Mentoria VETOR</span>
-          <span class="dot">•</span>
-
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- Sobre mim -->
-
-    <section id="sobre-mim">
-
+    <section class="content-section" id="metodologia">
       <div class="container">
-
-        <div class="section-header reveal">
-
-          <span class="section-tag">Sobre Mim</span>
-
-          <h2>
-            Experiência de mercado,
-            <span class="text-bordeaux">base técnica</span>
-            e <span class="font-accent">ensino</span>
-          </h2>
-
-          <p class="section-desc">
-            Sou formada em <strong>Automação e Manufatura Digital</strong> e iniciei minha carreira como professora de Física e Matemática em 2016, atividade que exerci até 2020. Com a pandemia, fiz minha transição para o marketing digital e, desde então, venho aprofundando meus conhecimentos na área por meio de cursos e especializações. Nesse percurso, concluí os MBAs em <strong>Marketing Estratégico Digital</strong> e <strong>Big Data e Comunicação</strong> e atualmente curso meu terceiro MBA, em <strong>Marketing Analytics e Growth</strong>.
+        <div class="section-heading reveal">
+          <span class="eyebrow">Metodologia</span>
+          <h2>Um método que une <span class="accent">dados, contexto e pessoas</span></h2>
+          <p class="section-copy">
+            Uma análise consistente não começa nem termina no gerenciador de anúncios. Meu trabalho parte de objetivos de negócio, passa por dados e mensuração e termina em decisões que a equipe entende e consegue executar.
           </p>
-
-          <p class="section-desc">
-            A educação, porém, nunca deixou de fazer parte da minha trajetória. Mesmo com a mudança de área, continuei lecionando, dessa vez compartilhando conhecimentos sobre marketing e mídia digital.
-          </p>
-
-          <p class="section-desc">
-            Paralelamente, construí minha carreira em grandes agências, incluindo operações globais, trabalhando com marcas como <strong>SmartFit México, Chevrolet LATAM e Estée Lauder Companies LATAM</strong>. Hoje, atuo com planejamento e estratégia de mídia, análise de dados e mensuração, acompanhando operações em diferentes mercados da América Latina.
-          </p>
-
-          <p class="section-desc">
-            Ao longo desse caminho, desenvolvi uma visão que considero essencial para quem trabalha com mídia: dominar as ferramentas é importante, mas saber interpretar dados, questionar resultados e tomar decisões estratégicas é o que diferencia um profissional.
-          </p>
-
-          <p class="section-desc">
-            É essa combinação de experiência de mercado, conhecimento técnico e paixão pelo ensino que levo para a <strong>VETOR</strong>, ajudando profissionais de mídia a desenvolverem autonomia, pensamento crítico e capacidade de decisão.
-          </p>
-
         </div>
 
+        <div class="experience-grid first">
+          <article class="experience-card reveal">
+            <span class="eyebrow">01 · Diagnóstico e planejamento</span>
+            <h3>Decisões orientadas por contexto</h3>
+            <p>Entendimento do objetivo, do mercado e do comportamento do consumidor antes de definir canais, projeções e distribuição de orçamento.</p>
+          </article>
+          <article class="experience-card reveal">
+            <span class="eyebrow">02 · Dados e mensuração</span>
+            <h3>Interpretação além dos indicadores</h3>
+            <p>Leitura crítica de funil, atribuição e eficiência de investimento, conectando dados de plataforma à realidade do negócio.</p>
+          </article>
+          <article class="experience-card reveal">
+            <span class="eyebrow">03 · Gestão de projetos e pessoas</span>
+            <h3>Estrutura que sustenta a execução</h3>
+            <p>Rotinas, papéis e entregas claros, com a mídia no centro e a gestão de projetos organizando prazos, prioridades e responsabilidades.</p>
+          </article>
+          <article class="experience-card reveal">
+            <span class="eyebrow">04 · Ensino e desenvolvimento</span>
+            <h3>Conhecimento compartilhado</h3>
+            <p>Mentoria e capacitação como parte do processo: explicar o porquê de cada decisão para que o time evolua junto.</p>
+          </article>
+        </div>
       </div>
-
     </section>
 
-    <!-- Frentes de atuação -->
-
-    <section id="frentes" class="section-overlay">
-
+    <section class="closing-section">
       <div class="container">
-
-        <div class="section-header reveal">
-
-          <span class="section-tag">Frentes de Atuação</span>
-
-          <h2>
-            Como transformo
-            <span class="text-bordeaux">medição e dados</span>
-            em decisão
-          </h2>
-
+        <div class="closing-panel reveal">
+          <span class="eyebrow">Maju Sereno</span>
+          <h2>Mais espaço para quem conhece, questiona e contribui.</h2>
+          <p>
+            Um espaço para compartilhar conhecimento e ampliar conversas sobre competência, reconhecimento, liderança e desenvolvimento profissional no mercado de mídia.
+          </p>
+          <a class="button" href="https://www.instagram.com/maju.sereno" target="_blank" rel="noopener noreferrer">Acompanhe as conversas</a>
         </div>
-
-        <div class="fronts-grid">
-
-          <div class="front-card blush-target reveal">
-
-            <span class="front-num">01 / DADOS &amp; MEASUREMENT</span>
-
-            <h3>Análise de Dados &amp; Mensuração</h3>
-
-            <p>
-              Avaliar com clareza o que funcionou e o que não funcionou nas campanhas, indo além de leituras superficiais para sustentar cada ajuste em evidências.
-            </p>
-
-          </div>
-
-          <div class="front-card blush-target reveal">
-
-            <span class="front-num">02 / GROWTH &amp; ESTRATÉGIA</span>
-
-            <h3>Marketing Analytics &amp; Performance</h3>
-
-            <p>
-              Integrar estratégia digital, leitura de funil e indicadores de crescimento para priorizar investimentos com critério de negócio.
-            </p>
-
-          </div>
-
-          <div class="front-card blush-target reveal">
-
-            <span class="front-num">03 / DOCÊNCIA &amp; MENTORIA</span>
-
-            <h3>Ensino de Marketing &amp; Autonomia</h3>
-
-            <p>
-              A experiência de sala de aula aplicada ao marketing e às mentorias, traduzindo dados, mensuração e estratégia em decisões seguras.
-            </p>
-
-          </div>
-
-        </div>
-
       </div>
-
     </section>
-
-    <!-- Chamada para mentoria -->
-
-    <section>
-
-      <div class="container">
-
-        <div class="bridge-box blush-target reveal">
-
-          <div class="bridge-box-content">
-
-            <span class="section-tag">Acompanhamento Estruturado</span>
-
-            <h3>
-              Quer aplicar essa visão na sua rotina?
-              Conheça a Mentoria
-              <span class="text-bordeaux">VETOR</span>
-            </h3>
-
-            <p>
-              Na página dedicada à Mentoria VETOR você encontra os detalhes do programa, o canal de comunicação via WhatsApp, as condições vigentes e o acesso direto para inscrição na Hotmart.
-            </p>
-
-          </div>
-
-          <div class="bridge-box-actions">
-
-            <a href="mentoria-vetor.html" class="btn btn-primary blush-target">
-              <span>Acessar Página da Mentoria</span>
-            </a>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
   </main>
 
-  <!-- Rodapé -->
-
   <footer>
-
-    <div class="container footer-inner">
-
-      <a href="index.html" class="brand">
-        <div class="monogram">MS</div>
-        <span class="brand-name">Maju Sereno</span>
-      </a>
-
-      <div class="footer-links">
-
-        <a href="#topo">Início</a>
-        <a href="#sobre-mim">Sobre Mim</a>
-        <a href="mentoria-vetor.html">Mentoria VETOR</a>
-
-      </div>
-
-      <div class="footer-social-icons">
-
-        <!-- WhatsApp -->
-
-        <a
-          href="https://wa.me/5511989053764?text=Oi%20Maju!%20Vim%20pelo%20site."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-social-btn"
-          aria-label="WhatsApp"
-        >
-
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.262h.004c5.515 0 9.969-4.454 9.969-9.969A9.914 9.914 0 0 0 19.08 4.91 9.908 9.908 0 0 0 12.031 2zm5.822 14.287c-.246.691-1.434 1.322-1.992 1.404-.51.076-1.154.107-1.863-.117-.43-.137-.982-.32-1.69-.625-2.975-1.285-4.918-4.285-5.066-4.482-.149-.197-1.211-1.611-1.211-3.074 0-1.463.766-2.182 1.037-2.479.271-.297.592-.371.789-.371.197 0 .395.002.568.01.182.009.426-.069.666.508.246.592.838 2.045.912 2.193.074.148.123.321.025.518-.099.197-.148.321-.296.494-.148.173-.312.386-.445.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.647 2.049 1.132 1.009 2.086 1.322 2.382 1.47.296.148.469.123.642-.074.173-.197.741-.864.938-1.16.197-.296.395-.247.666-.148.272.099 1.728.815 2.024.963.296.148.494.222.568.346.074.123.074.716-.172 1.407z"/>
-          </svg>
-
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="#inicio" aria-label="Maju Sereno, voltar ao início">
+          <span class="monogram">MS</span>
+          <span class="brand-name">Maju Sereno</span>
         </a>
-
-        <!-- Instagram -->
-
-        <a
-          href="https://www.instagram.com/maju.sereno"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-social-btn"
-          aria-label="Instagram"
-        >
-
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-          </svg>
-
-        </a>
-
-        <!-- LinkedIn -->
-
-        <a
-          href="https://www.linkedin.com/in/amajuabrao/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-social-btn"
-          aria-label="LinkedIn"
-        >
-
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-          </svg>
-
-        </a>
-
+        <nav class="footer-links" aria-label="Links do rodapé">
+          <a href="#sobre">Sobre mim</a>
+          <a href="#posicionamento">Movimento</a>
+          <a href="#metodologia">Metodologia</a>
+        </nav>
+        <div class="social-links" aria-label="Redes sociais">
+          <a class="social-link" href="https://www.instagram.com/maju.sereno" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+          <a class="social-link" href="https://www.linkedin.com/in/amajuabrao/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">IN</a>
+        </div>
       </div>
-
-      <div class="copyright">
-        © 2026 Maju Sereno. Todos os direitos reservados.
-      </div>
-
+      <p class="copyright">© <span id="current-year">2026</span> Maju Sereno. Todos os direitos reservados.</p>
     </div>
-
   </footer>
 
   <script>
-    (function () {
+    (() => {
+      const menuButton = document.querySelector(".menu-toggle");
+      const navigation = document.querySelector(".nav-links");
 
-      /* Efeito de luz seguindo o cursor */
-
-      const blushTargets = document.querySelectorAll('.blush-target');
-
-      if (window.matchMedia('(hover: hover)').matches) {
-
-        blushTargets.forEach(function (el) {
-
-          el.addEventListener('mousemove', function (e) {
-
-            const rect = el.getBoundingClientRect();
-
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            el.style.setProperty('--mx', x + 'px');
-            el.style.setProperty('--my', y + 'px');
-            el.style.setProperty('--blush-opacity', '1');
-
-          });
-
-          el.addEventListener('mouseleave', function () {
-
-            el.style.setProperty('--blush-opacity', '0');
-
-          });
-
-        });
-
-      }
-
-      /* Animação de entrada dos elementos */
-
-      const reveals = document.querySelectorAll('.reveal');
-
-      const reducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
-
-      if (reducedMotion || !('IntersectionObserver' in window)) {
-
-        reveals.forEach(function (el) {
-          el.classList.add('is-visible');
-        });
-
-      } else {
-
-        const observer = new IntersectionObserver(function (entries) {
-
-          entries.forEach(function (entry) {
-
-            if (entry.isIntersecting) {
-
-              entry.target.classList.add('is-visible');
-
-              observer.unobserve(entry.target);
-
-            }
-
-          });
-
-        }, {
-          threshold: 0.12
-        });
-
-        reveals.forEach(function (el) {
-          observer.observe(el);
-        });
-
-      }
-
-      /* Rede de partículas */
-
-      const canvas = document.getElementById('network-canvas');
-
-      if (!canvas || reducedMotion) {
-        return;
-      }
-
-      const ctx = canvas.getContext('2d');
-
-      if (!ctx) {
-        return;
-      }
-
-      let width = 0;
-      let height = 0;
-      let particles = [];
-      let animationFrame;
-
-      const mouse = {
-        x: null,
-        y: null,
-        radius: 135
+      const closeMenu = () => {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Abrir menu");
       };
 
-      function resize() {
+      menuButton.addEventListener("click", () => {
+        const isOpen = navigation.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+      });
 
-        const pixelRatio = Math.min(
-          window.devicePixelRatio || 1,
-          2
-        );
+      navigation.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+      document.addEventListener("click", event => {
+        if (!navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") { closeMenu(); menuButton.focus(); }
+      });
 
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealItems = document.querySelectorAll(".reveal");
+
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        revealItems.forEach(item => item.classList.add("visible"));
+      } else {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+        revealItems.forEach(item => revealObserver.observe(item));
+      }
+
+      /* Fundo dinâmico: bolinhas conectadas por linhas, reagindo ao mouse */
+      const canvas = document.getElementById("network-canvas");
+      const context = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+      if (!context) return;
+
+      let width = 0, height = 0, particles = [], frameId = null, running = false;
+      const LINK = 150;
+      const pointer = { x: null, y: null, radius: 170 };
+
+      const createParticles = () => {
+        const amount = Math.min(90, Math.max(28, Math.floor((width * height) / 18000)));
+        particles = Array.from({ length: amount }, (_, i) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: (Math.random() - 0.5) * 0.9,
+          radius: Math.random() * 1.4 + 0.9,
+          hot: i % 7 === 0
+        }));
+      };
+
+      const resize = () => {
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
         width = window.innerWidth;
         height = window.innerHeight;
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        createParticles();
+        if (reduceMotion) draw();
+      };
 
-        canvas.width = width * pixelRatio;
-        canvas.height = height * pixelRatio;
-
-        canvas.style.width = width + 'px';
-        canvas.style.height = height + 'px';
-
-        ctx.setTransform(
-          pixelRatio,
-          0,
-          0,
-          pixelRatio,
-          0,
-          0
-        );
-
-        initParticles();
-
-      }
-
-      function initParticles() {
-
-        particles = [];
-
-        const count = Math.min(
-          Math.floor((width * height) / 23000),
-          52
-        );
-
-        for (let i = 0; i < count; i++) {
-
-          particles.push({
-
-            x: Math.random() * width,
-            y: Math.random() * height,
-
-            vx: (Math.random() - 0.5) * 0.34,
-            vy: (Math.random() - 0.5) * 0.34,
-
-            radius: Math.random() * 1.15 + 0.85
-
-          });
-
-        }
-
-      }
-
-      window.addEventListener('mousemove', function (e) {
-
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-
-      }, { passive: true });
-
-      window.addEventListener('mouseout', function (e) {
-
-        if (!e.relatedTarget) {
-
-          mouse.x = null;
-          mouse.y = null;
-
-        }
-
-      });
-
-      window.addEventListener('resize', resize);
-
-      function animate() {
-
-        ctx.clearRect(0, 0, width, height);
+      function draw() {
+        context.clearRect(0, 0, width, height);
 
         for (let i = 0; i < particles.length; i++) {
-
           const p = particles[i];
-
-          p.x += p.vx;
-          p.y += p.vy;
-
-          if (p.x < 0 || p.x > width) {
-            p.vx *= -1;
+          if (!reduceMotion) {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
           }
 
-          if (p.y < 0 || p.y > height) {
-            p.vy *= -1;
-          }
-
-          /* Interação com o cursor */
-
-          if (mouse.x !== null && mouse.y !== null) {
-
-            const dx = p.x - mouse.x;
-            const dy = p.y - mouse.y;
-
-            const dist = Math.sqrt(dx * dx + dy * dy);
-
-            if (dist < mouse.radius && dist > 0) {
-
-              const force = (
-                mouse.radius - dist
-              ) / mouse.radius;
-
-              p.x += (dx / dist) * force * 1.0;
-              p.y += (dy / dist) * force * 1.0;
-
-            }
-
-          }
-
-          /* Pontos */
-
-          ctx.beginPath();
-
-          ctx.arc(
-            p.x,
-            p.y,
-            p.radius,
-            0,
-            Math.PI * 2
-          );
-
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
-          ctx.fill();
-
-          /* Conexões entre partículas */
+          context.beginPath();
+          context.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          context.fillStyle = p.hot ? "rgba(171,5,43,.7)" : "rgba(255,255,255,.3)";
+          context.fill();
 
           for (let j = i + 1; j < particles.length; j++) {
-
-            const p2 = particles[j];
-
-            const dx = p.x - p2.x;
-            const dy = p.y - p2.y;
-
-            const dist = Math.sqrt(dx * dx + dy * dy);
-
-            if (dist < 125) {
-
-              ctx.beginPath();
-
-              ctx.strokeStyle =
-                'rgba(75, 75, 75, ' +
-                (0.20 * (1 - dist / 125)) +
-                ')';
-
-              ctx.lineWidth = 0.7;
-
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(p2.x, p2.y);
-
-              ctx.stroke();
-
+            const o = particles[j];
+            const d = Math.hypot(p.x - o.x, p.y - o.y);
+            if (d < LINK) {
+              const a = 0.2 * (1 - d / LINK);
+              context.beginPath();
+              context.strokeStyle = (p.hot || o.hot) ? `rgba(171,5,43,${a * 1.4})` : `rgba(255,255,255,${a})`;
+              context.lineWidth = 0.8;
+              context.moveTo(p.x, p.y);
+              context.lineTo(o.x, o.y);
+              context.stroke();
             }
-
           }
 
-          /* Conexões com o cursor */
-
-          if (mouse.x !== null && mouse.y !== null) {
-
-            const dx = p.x - mouse.x;
-            const dy = p.y - mouse.y;
-
-            const dist = Math.sqrt(dx * dx + dy * dy);
-
-            if (dist < mouse.radius) {
-
-              ctx.beginPath();
-
-              ctx.strokeStyle =
-                'rgba(171, 5, 43, ' +
-                (0.16 * (1 - dist / mouse.radius)) +
-                ')';
-
-              ctx.lineWidth = 0.75;
-
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(mouse.x, mouse.y);
-
-              ctx.stroke();
-
+          if (pointer.x !== null) {
+            const d = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+            if (d < pointer.radius) {
+              context.beginPath();
+              context.strokeStyle = `rgba(171,5,43,${0.5 * (1 - d / pointer.radius)})`;
+              context.lineWidth = 0.9;
+              context.moveTo(p.x, p.y);
+              context.lineTo(pointer.x, pointer.y);
+              context.stroke();
             }
-
           }
-
         }
-
-        animationFrame = requestAnimationFrame(animate);
-
+        if (running) frameId = requestAnimationFrame(draw);
       }
 
+      const start = () => { if (running || document.hidden || reduceMotion) return; running = true; frameId = requestAnimationFrame(draw); };
+      const stop = () => { running = false; if (frameId !== null) cancelAnimationFrame(frameId); frameId = null; };
+
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("pointermove", e => {
+        if (e.pointerType === "touch") return;
+        pointer.x = e.clientX; pointer.y = e.clientY;
+      }, { passive: true });
+      document.addEventListener("pointerleave", () => { pointer.x = null; pointer.y = null; });
+      document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+
       resize();
-      animate();
-
-      document.addEventListener('visibilitychange', function () {
-
-        if (document.hidden) {
-
-          cancelAnimationFrame(animationFrame);
-
-        } else {
-
-          animate();
-
-        }
-
-      });
-
+      start();
     })();
   </script>
-
 </body>
 </html>
