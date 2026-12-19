@@ -153,10 +153,10 @@
       display: inline-flex; align-items: center; gap: 12px;
       margin-bottom: 18px;
       color: var(--white-soft);
-      font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase;
+      font-size: 15px; font-weight: 400; font-style: italic; letter-spacing: .06em; text-transform: lowercase;
     }
     .signature::before { content: ""; width: 34px; height: 1px; background: var(--burgundy); }
-    .signature em { font-style: normal; color: var(--burgundy); }
+    .signature em { font-style: italic; color: var(--burgundy); }
 
     h1 {
       max-width: 700px;
@@ -169,8 +169,7 @@
 
     /* Foto integrada ao fundo: bordas esfumadas em todos os lados + brilho bordô atrás */
     .photo-wrap {
-      position: relative; display: flex; justify-content: flex-end; align-items: flex-end; min-width: 0;
-      margin-right: calc((min(100vw - 48px, var(--content)) - 100vw) / 2);
+      position: relative; display: flex; justify-content: center; align-items: flex-end; min-width: 0;
     }
     .photo-wrap::before {
       content: "";
@@ -188,7 +187,7 @@
       width: min(100%, 480px);
       max-height: 580px;
       object-fit: contain;
-      object-position: right bottom;
+      object-position: center bottom;
       -webkit-mask-image:
         linear-gradient(to bottom, transparent 0%, #000 14%, #000 60%, transparent 100%),
         linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%);
@@ -293,7 +292,6 @@
       .hero-photo { width: min(70%, 300px); max-height: 380px; }
       .hero-content { grid-row: 2; }
       .belief-grid, .about-grid { grid-template-columns: 1fr; gap: 24px; }
-      .photo-wrap { margin-right: -18px; justify-content: center; }
       .nav-links {
         position: absolute; top: calc(100% + 1px); left: 0; right: 0;
         display: none; padding: 22px 24px 26px;
@@ -309,7 +307,7 @@
       .container { width: min(100% - 36px, var(--content)); }
       .brand-name { font-size: 13px; }
       .hero-photo { width: min(68%, 240px); max-height: 310px; }
-      .signature { font-size: 10px; letter-spacing: .18em; }
+      .signature { font-size: 13px; }
       h1 { font-size: clamp(30px, 9vw, 40px); }
       .hero-copy { font-size: 14px; }
       .hero-actions { flex-direction: column; }
@@ -357,7 +355,7 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content reveal">
-            <span class="signature"><em>Curiosity</em> drives growth</span>
+            <span class="signature">curiosity drives <em>growth</em></span>
             <h1>Mentora, Líder e <span class="accent">Estrategista de Mídia</span></h1>
             <p class="hero-copy">
               Acredito em um mercado de mídia que reconheça conhecimento, competência e pensamento crítico. Compartilho minha experiência em planejamento, estratégia e análise para ampliar a participação de profissionais nas decisões e defender ambientes em que aprender, questionar e propor tenham espaço.
