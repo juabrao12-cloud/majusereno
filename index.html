@@ -315,7 +315,10 @@
     .closing-panel { padding: clamp(26px, 4vw, 44px); border: 0; background: linear-gradient(145deg, rgba(75,75,75,.2), rgba(10,10,12,.82)); }
     .closing-panel h2 { max-width: 760px; margin-bottom: 12px; }
     .closing-panel p { max-width: 720px; color: var(--white-soft); font-size: 14px; line-height: 1.8; }
-    .closing-panel .button { margin-top: 22px; }
+    .closing-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .quote-card blockquote { font-size: 15px; font-weight: 300; line-height: 1.7; color: var(--white); margin-bottom: 16px; }
+    .quote-card figcaption strong { display: block; font-size: 13px; font-weight: 600; }
+    .quote-card figcaption span { font-size: 12px; color: var(--white-muted); }
 
     footer { padding: 36px 0 22px; border-top: 1px solid rgba(75,75,75,.3); background: #000; }
     .footer-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 22px; }
@@ -354,8 +357,8 @@
       .signature { font-size: 13px; }
       h1 { font-size: clamp(30px, 9vw, 40px); }
       .hero-copy { font-size: 14px; }
-      .hero-actions { flex-direction: column; }
-      .hero-actions .button { width: 100%; }
+      .hero-actions, .closing-actions { flex-direction: column; }
+      .hero-actions .button, .closing-actions .button { width: 100%; }
       .proof-grid { grid-template-columns: 1fr; margin-top: 34px; gap: 12px; }
       section.content-section { padding: 46px 0; }
       .principles, .experience-grid { grid-template-columns: 1fr; }
@@ -391,6 +394,7 @@
         <a href="#sobre">Sobre mim</a>
         <a href="#posicionamento">Movimento</a>
         <a href="#metodologia">Metodologia</a>
+        <a href="#contato">Contato</a>
         <a class="nav-cta" href="mentoria.html">Mentoria VETOR</a>
       </nav>
     </div>
@@ -407,9 +411,9 @@
               Acredito em um mercado de mídia que reconheça conhecimento, competência e pensamento crítico. Compartilho minha experiência em planejamento, estratégia e análise para ampliar a participação de profissionais nas decisões e defender ambientes em que aprender, questionar e propor tenham espaço.
             </p>
             <div class="hero-actions">
-              <a class="button" href="#posicionamento">Conheça meu posicionamento</a>
-              <a class="button secondary" href="#sobre">Sobre mim</a>
+              <a class="button" href="https://wa.me/5511989053764?text=Oi%20Maju!%20Vim%20pelo%20site." target="_blank" rel="noopener noreferrer">Falar comigo</a>
               <a class="button secondary" href="mentoria.html">Mentoria VETOR</a>
+              <a class="button secondary" href="#sobre">Sobre mim</a>
             </div>
           </div>
 
@@ -568,15 +572,43 @@
       </div>
     </section>
 
-    <section class="closing-section">
+    <!--
+      DEPOIMENTOS: a seção abaixo está oculta (atributo hidden) para não aparecer vazia.
+      Para ativar: troque os textos de exemplo por depoimentos REAIS (com autorização de quem escreveu)
+      e apague a palavra "hidden" da tag <section>. Pode apagar ou duplicar os blocos <figure>.
+    -->
+    <section class="content-section" id="depoimentos" hidden>
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Depoimentos</span>
+          <h2>Quem já trabalhou <span class="accent">comigo</span></h2>
+        </div>
+        <div class="experience-grid first">
+          <figure class="experience-card quote-card reveal">
+            <blockquote>“Escreva aqui o depoimento.”</blockquote>
+            <figcaption><strong>Nome da pessoa</strong><span>Cargo, empresa</span></figcaption>
+          </figure>
+          <figure class="experience-card quote-card reveal">
+            <blockquote>“Escreva aqui o depoimento.”</blockquote>
+            <figcaption><strong>Nome da pessoa</strong><span>Cargo, empresa</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section" id="contato">
       <div class="container">
         <div class="closing-panel reveal">
           <span class="eyebrow">Maju Sereno</span>
           <h2>Mais espaço para quem conhece, questiona e contribui.</h2>
           <p>
-            Um espaço para compartilhar conhecimento e ampliar conversas sobre competência, reconhecimento, liderança e desenvolvimento profissional no mercado de mídia.
+            Um espaço para compartilhar conhecimento e ampliar conversas sobre competência, reconhecimento, liderança e desenvolvimento profissional no mercado de mídia. Quer conversar sobre mentoria, liderança ou estratégia de mídia? É só me chamar.
           </p>
-          <a class="button" href="https://www.instagram.com/maju.sereno" target="_blank" rel="noopener noreferrer">Acompanhe as conversas</a>
+          <div class="closing-actions">
+            <a class="button" href="https://wa.me/5511989053764?text=Oi%20Maju!%20Vim%20pelo%20site." target="_blank" rel="noopener noreferrer">Falar comigo no WhatsApp</a>
+            <a class="button secondary" href="mentoria.html">Conhecer a Mentoria VETOR</a>
+            <a class="button secondary" href="https://www.instagram.com/maju.sereno" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
         </div>
       </div>
     </section>
@@ -594,6 +626,7 @@
           <a href="#posicionamento">Movimento</a>
           <a href="#metodologia">Metodologia</a>
           <a href="mentoria.html">Mentoria</a>
+          <a href="#contato">Contato</a>
         </nav>
         <div class="social-links" aria-label="Redes sociais">
           <a class="social-link" href="https://www.instagram.com/maju.sereno" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
