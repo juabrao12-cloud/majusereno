@@ -7,6 +7,33 @@
   <meta name="description" content="Maju Sereno, supervisora de mídia, mentora e estrategista. Experiência em planejamento, estratégia, análise de dados e operações de mídia na América Latina.">
   <title>Maju Sereno | Mentora, Líder e Estrategista de Mídia</title>
 
+  <link rel="canonical" href="https://www.majusereno.com.br/">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Maju Sereno">
+  <meta property="og:url" content="https://www.majusereno.com.br/">
+  <meta property="og:title" content="Maju Sereno | Mentora, Líder e Estrategista de Mídia">
+  <meta property="og:description" content="Supervisora de planejamento e estratégia de mídia. Mentoria, liderança e análise de dados para quem quer decidir com critério.">
+  <meta property="og:image" content="https://www.majusereno.com.br/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Maju Sereno, mentora, líder e estrategista de mídia. Curiosity drives growth.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Maju Sereno | Mentora, Líder e Estrategista de Mídia">
+  <meta name="twitter:description" content="Supervisora de planejamento e estratégia de mídia. Mentoria, liderança e análise de dados para quem quer decidir com critério.">
+  <meta name="twitter:image" content="https://www.majusereno.com.br/og-image.png">
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script>document.documentElement.classList.add('js');</script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -16,6 +43,7 @@
       --black: #000000;
       --burgundy: #AB052B;
       --burgundy-dark: #74051E;
+      --burgundy-text: #E5405F; /* bordô mais claro só para texto pequeno (contraste AA sobre preto) */
       --burgundy-glass: rgba(171,5,43,.14);
       --gray: #4B4B4B;
       --white: #FFFFFF;
@@ -114,7 +142,7 @@
       text-decoration: none; text-transform: uppercase;
       transition: color .2s ease;
     }
-    .nav-links a:hover, .footer-links a:hover { color: var(--burgundy); }
+    .nav-links a:hover, .footer-links a:hover { color: var(--burgundy-text); }
     .nav-links a.nav-cta {
       padding: 11px 18px;
       background: var(--burgundy);
@@ -163,7 +191,7 @@
       font-size: 15px; font-weight: 400; font-style: italic; letter-spacing: .06em; text-transform: lowercase;
     }
     .signature::before { content: ""; width: 34px; height: 1px; background: var(--burgundy); }
-    .signature em { font-style: italic; color: var(--burgundy); }
+    .signature em { font-style: italic; color: var(--burgundy-text); }
 
     h1 {
       max-width: 700px;
@@ -256,7 +284,7 @@
 
     .principles { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
     .principle { padding: 20px; border: 0; background: rgba(75,75,75,.14); }
-    .principle-number { display: block; margin-bottom: 10px; color: var(--burgundy); font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+    .principle-number { display: block; margin-bottom: 10px; color: var(--burgundy-text); font-size: 11px; font-weight: 700; letter-spacing: .16em; }
     .principle h3 { margin-bottom: 6px; font-size: 14px; font-weight: 600; }
     .principle p { color: var(--white-muted); font-size: 12px; line-height: 1.65; }
 
@@ -297,8 +325,8 @@
     .social-link:hover { background: var(--burgundy); border-color: var(--burgundy); color: var(--white); }
     .copyright { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(75,75,75,.25); color: var(--white-muted); font-size: 11px; text-align: center; }
 
-    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    html.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    html.js .reveal.visible { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 900px) {
       .hero { padding: 16px 0 40px; }
@@ -336,6 +364,12 @@
       .footer-links { justify-content: center; gap: 14px 18px; }
     }
 
+    /* Respeita "reduzir movimento" do sistema; só o fundo animado segue ativo (em velocidade menor) */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      html.js .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 
@@ -597,10 +631,12 @@
 
       document.getElementById("current-year").textContent = new Date().getFullYear();
 
-      const reduceMotion = false; /* animações sempre ativas, mesmo com "reduzir movimento" ligado no sistema */
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduceMotion = false; /* o fundo animado segue ativo; com "reduzir movimento" ele anda mais devagar */
+      const speed = prefersReduced ? 0.45 : 1;
       const revealItems = document.querySelectorAll(".reveal");
 
-      if (reduceMotion || !("IntersectionObserver" in window)) {
+      if (prefersReduced || !("IntersectionObserver" in window)) {
         revealItems.forEach(item => item.classList.add("visible"));
       } else {
         const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -625,8 +661,8 @@
         particles = Array.from({ length: amount }, (_, i) => ({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.9,
-          vy: (Math.random() - 0.5) * 0.9,
+          vx: (Math.random() - 0.5) * 0.9 * speed,
+          vy: (Math.random() - 0.5) * 0.9 * speed,
           radius: Math.random() * 1.4 + 0.9,
           hot: i % 7 === 0
         }));
