@@ -5,6 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mentoria VETOR | Maju Sereno</title>
 
+  <meta name="description" content="Mentoria VETOR com Maju Sereno: desenvolva a capacidade de interpretar resultados, questionar indicadores e transformar análises em decisões estratégicas.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Maju Sereno">
+  <meta property="og:title" content="Mentoria VETOR | Maju Sereno">
+  <meta property="og:description" content="Direção estratégica para interpretar resultados, questionar indicadores e decidir com dados.">
+  <meta property="og:image" content="https://www.majusereno.com.br/og-mentoria.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mentoria VETOR, com Maju Sereno. Direção estratégica para decidir com dados.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mentoria VETOR | Maju Sereno">
+  <meta name="twitter:description" content="Direção estratégica para interpretar resultados, questionar indicadores e decidir com dados.">
+  <meta name="twitter:image" content="https://www.majusereno.com.br/og-mentoria.png">
+  <script>document.documentElement.classList.add('js');</script>
+
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
@@ -25,6 +41,7 @@
       --bg-black: #000000;
       --bordeaux: #AB052B;
       --bordeaux-deep: #74051E;
+      --bordeaux-text: #E5405F; /* bordô mais claro só para texto pequeno (contraste AA sobre preto) */
       --gray-base: #4B4B4B;
       --white: #FFFFFF;
       --white-soft: rgba(255, 255, 255, 0.80);
@@ -130,12 +147,12 @@
     }
 
     /* Animações discretas */
-    .reveal {
+    html.js .reveal {
       opacity: 0;
       transform: translateY(14px);
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
-    .reveal.is-visible {
+    html.js .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -147,6 +164,14 @@
       position: sticky;
       top: 0;
       z-index: 100;
+    }
+    .link-home .sm { display: none; }
+    @media (max-width: 768px) {
+      .link-home .lg { display: none; }
+      .link-home .sm { display: inline; }
+    }
+    @media (max-width: 520px) {
+      .brand-name { display: none; }
     }
     .nav-wrap {
       display: flex;
@@ -373,7 +398,7 @@
     }
     .marquee-accent em {
       font-style: italic;
-      color: var(--bordeaux);
+      color: var(--bordeaux-text);
     }
     @keyframes marquee-scroll {
       0% { transform: translateX(0); }
@@ -684,12 +709,18 @@
       .audience-grid, .dmca-grid, .steps-grid {
         grid-template-columns: 1fr;
       }
-      nav.nav-links a.link {
-        display: none;
-      }
+      nav.nav-links { gap: 18px; }
+      nav.nav-links a.link { display: none; }
+      nav.nav-links a.link-home { display: inline; }
       section {
         padding: 46px 0;
       }
+    }
+    /* Respeita "reduzir movimento" do sistema; só o fundo animado segue ativo (em velocidade menor) */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      html.js .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -704,7 +735,7 @@
         <span class="brand-name">Maju Sereno</span>
       </a>
       <nav class="nav-links">
-        <a href="index.html" class="link">Página Principal</a>
+        <a href="index.html" class="link link-home"><span class="lg">Página Principal</span><span class="sm">Início</span></a>
         <a href="#programa" class="link">Programa</a>
         <a href="#formato" class="link">Como Funciona</a>
         <a href="#investimento" class="btn btn-primary btn-sm blush-target"><span>Inscrever-se</span></a>
@@ -964,8 +995,11 @@
         });
       });
 
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const speed = prefersReduced ? 0.45 : 1;
+
       const reveals = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
+      if (!prefersReduced && 'IntersectionObserver' in window) {
         const observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
@@ -998,8 +1032,8 @@
           particles.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.9,
-            vy: (Math.random() - 0.5) * 0.9,
+            vx: (Math.random() - 0.5) * 0.9 * speed,
+            vy: (Math.random() - 0.5) * 0.9 * speed,
             radius: Math.random() * 1.4 + 0.9,
             hot: i % 7 === 0
           });
